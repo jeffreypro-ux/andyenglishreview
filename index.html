@@ -764,12 +764,92 @@ const LESSONS = [
         {ic:"📅", h:"课程提醒", p:"还剩两节课，老师将按 Andy 的空闲时间排课"}
       ]}
   ]
-}
-/* ⬇️ 新增第 7 课模板（复制后修改 id / date / title / sections 即可）
-,
+},
 {
   id: 7,
   date: "2026-11-29",
+  title: "深度对谈：求职复盘 + 职场生存法则（Free Talk）",
+  subtitle: "面试实战表达 · 书面语改口语 · 出海赛道情报 · 深圳生活成本",
+  sections: [
+    { type:"phrases", title:"🌅 热身 · 生病地道表达",
+      items:[
+        {en:"I am feeling a bit under the weather.", cn:"我有点不舒服/身体欠佳。", note:"⭐ 地道表达，比 I am sick 更委婉"},
+        {en:"I have the flu.", cn:"我得了流感。"},
+        {en:"I have to take some cold medicine.", cn:"我得吃点感冒药。"},
+        {en:"Vitamin C helps build resistance.", cn:"维生素 C 有助于增强抵抗力。"}
+      ]},
+    { type:"phrases", title:"💼 求职进展实战表达",
+      items:[
+        {en:"I sent out some job applications this week.", cn:"这周我投了一些简历。"},
+        {en:"They have demanding requirements for candidates, like 985 or 211 degrees, and related internship experience.", cn:"它们对候选人要求很高：985/211、相关实习经验。", note:"demanding requirements 高要求"},
+        {en:"I have to face the complex situation of the job market.", cn:"我必须面对复杂的就业形势。", note:"毕业生多 + 有经验的人也在找工作"},
+        {en:"It was a phone interview and it went really well.", cn:"那是电话面试，进行得非常顺利。"},
+        {en:"The HR feedback is that I am not the best candidate because they have a better choice.", cn:"HR 反馈说：有更合适的人选。", note:"面试没过的体面说法"},
+        {en:"I am not local, and this job is based in Guangzhou.", cn:"我不是本地人，这个岗位 base 在广州。"}
+      ]},
+    { type:"essay", title:"✏️ 核心训练：把书面中文直译改成口语",
+      en:"You have to have something good for them, so that they will respect you.",
+      cn:"📖 Andy 原句（太书面）：Only my own value can earn others acceptance and recognition.（自身价值才能换来他人的尊重和认可）——老外听得懂，但「不接地气」。Mike 改写：You have to have something good for them, so that they will respect you. 中文先说人话，英文才能说人话"},
+    { type:"cards", title:"🏆 职场立足三点式（如何在团队中获得尊重）",
+      items:[
+        {h:"第 1 点 · 做好本职工作", p:"First, I have to finish my own job. —— 做不好本职工作，别人怎么 trust you？"},
+        {h:"第 2 点 · 主动请教", p:"Second, ask seniors how to do better next time. —— 只做完自己的事是不够的"},
+        {h:"第 3 点 · 跨部门协作", p:"Final, communicate across departments to lead valuable projects. —— 让别人听你的是高阶能力"},
+        {h:"🎯 高调做事，低调做人", p:"三个应届生里要做 top one：看看别人在做什么，然后做得比他们好"},
+        {h:"🔥 年轻就是唯一的优势", p:"Mike 前老板金句：做错事人家会原谅你年轻；什么都怕，就只是个 ordinary young man"},
+        {h:"🏫 社会不是学校", p:"Nobody has a duty to teach you. 边做边学（learn while doing），不是每个公司都有培训体系"}
+      ]},
+    { type:"dialogue", title:"🗣️ 双向对谈精选：深圳生活成本 & 外贸前景",
+      lines:[
+        {who:"Andy", en:"What is the cost of living in Shenzhen?", cn:"问：深圳生活成本"},
+        {who:"Mike", en:"My rent is 1,500 per month, plus water and electricity about 1,700. My company provides lunch and dinner, but the base salary is lower than average.", cn:"宝安房租 1500；公司包午晚餐但底薪低"},
+        {who:"Mike", en:"If you live in Nanshan or Futian, you need a 9,000 plus base salary. Office buildings usually do not provide meals.", cn:"南山福田贵得多：底薪要 9000+，写字楼不包吃"},
+        {who:"Andy", en:"What do you think of foreign trade? What is the prospect in the future?", cn:"问：外贸前景"},
+        {who:"Mike", en:"It will get harder and harder. But it will definitely not be eliminated, because we need to sell things.", cn:"会越来越难，但不会消亡"},
+        {who:"Andy", en:"I have noticed many countries are raising trade barriers, and China has strong production capacity that has drawn caution from many nations.", cn:"Andy 的观点：贸易壁垒 + 产能过剩引发警惕"},
+        {who:"Mike", en:"Why not follow the overseas expansion track? If you are okay with working abroad, go for it. You will build experience and people will trust you more next time.", cn:"Mike 建议：出海赛道，外派攒阅历"}
+      ]},
+    { type:"cards", title:"🌏 出海赛道（Going Global）关键词",
+      items:[
+        {h:"品牌出海", p:"不只是 OEM / ODM 代工，现在强调 brand globalization 品牌全球化"},
+        {h:"本地化经营", p:"海外建 branch 分支，雇佣当地 talent 人才，local management 管理本地化"},
+        {h:"外派机会", p:"expat / working abroad —— 海外工作经历 = 下一份工作的信任背书"},
+        {h:"💡 Mike 的路线", p:"中山（家乡）→ 深圳 → 香港 → 澳洲/日本/韩国/加拿大"}
+      ]},
+    { type:"vocab", title:"📚 本课高频词",
+      items:[
+        {word:"under the weather", phon:"", cn:"身体不适", note:"地道委婉说法"},
+        {word:"demanding", phon:"/dɪˈmɑːndɪŋ/", cn:"adj. 要求高的", note:"demanding requirements"},
+        {word:"feedback", phon:"/ˈfiːdbæk/", cn:"n. 反馈", note:"HR feedback"},
+        {word:"eliminate", phon:"/ɪˈlɪmɪneɪt/", cn:"v. 淘汰", note:"won't be eliminated 不会被淘汰"},
+        {word:"trade barriers", phon:"", cn:"贸易壁垒", note:""},
+        {word:"overcapacity", phon:"/ˌəʊvəkəˈpæsəti/", cn:"n. 产能过剩", note:""},
+        {word:"local management", phon:"", cn:"本地化经营", note:"管理本地化"},
+        {word:"expat", phon:"/ˌeksˈpæt/", cn:"n. 外派人员", note:""},
+        {word:"utilize", phon:"/ˈjuːtəlaɪz/", cn:"v. 利用", note:"Mike 的最大优点：善用资源"},
+        {word:"IELTS", phon:"/ˈaɪelts/", cn:"雅思", note:"Andy 在家计划：冲雅思 + 学 AI coding"}
+      ]},
+    { type:"fix", title:"🔧 本课纠正：书面 → 口语",
+      items:[
+        {bad:"Only my own value can earn others acceptance and recognition.", good:"You have to have something good for them, so that they will respect you.", cn:"中文直译太书面，改成简单句+从句"},
+        {bad:"coastal city（想表达珠三角）", good:"first-tier cities / big cities", note2:"", cn:"珠三角没有官方英文，直接说一线城市"},
+        {bad:"long development cycle（复述行业问题时绕圈）", good:"先中文说人话，再用 2-3 句简单英语讲清楚", cn:"表达前先在脑子里过一遍中文人话版本"}
+      ]},
+    { type:"tips", title:"📌 Mike 给 Andy 的求职行动清单",
+      items:[
+        {ic:"📱", h:"拍英语视频", p:"社媒发自我介绍+英语表达视频，坚持发（免费且练口语），老板可能主动来找你"},
+        {ic:"🗣️", h:"去英语角", p:"面对面聊天进步最快，还能认识新朋友、获得工作机会"},
+        {ic:"🏙️", h:"优先考虑一线城市", p:"深圳：勾心斗角少，干活赚钱；城中村/近地铁可控制成本"},
+        {ic:"⏰", h:"时间是你最大的资本", p:"毕业后独处时间多，用好它：IELTS + AI coding 双线推进"},
+        {ic:"💪", h:"金句", p:"Build on your strengths, not fixing weaknesses. 把长板做到最强，没人关心你的短板"}
+      ]}
+  ]
+}
+/* ⬇️ 新增第 8 课模板（复制后修改 id / date / title / sections 即可）
+,
+{
+  id: 8,
+  date: "2026-12-06",
   title: "第 2 课标题",
   subtitle: "一句话副标题",
   sections: [
