@@ -1,0 +1,859 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Andy · 课堂笔记</title>
+<style>
+:root{--ink:#211d2c;--muted:#70667e;--purple:#8062d9;--line:#e5dfee;--green:#318162;--red:#bb4d61}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);font:15px/1.7 -apple-system,"PingFang SC",sans-serif;background:#f7f5fa}
+header{max-width:860px;margin:auto;padding:18px 20px 0;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px}
+header h1{font-size:20px;margin:0}
+header .links a{font-size:13px;color:var(--muted);text-decoration:none;border:1px solid var(--line);padding:7px 13px;border-radius:99px;background:#fff;margin-left:8px}
+header .links a:hover{color:var(--purple);border-color:var(--purple)}
+main{max-width:860px;margin:auto;padding:14px 20px 80px}
+.muted{color:var(--muted)}.small{font-size:13.5px}
+details.lesson{background:#fff;border:1px solid var(--line);border-radius:18px;margin:14px 0;box-shadow:0 8px 24px #77648b0d}
+details.lesson>summary{padding:18px 22px;cursor:pointer;list-style:none;display:flex;gap:14px;align-items:center}
+details.lesson>summary::-webkit-details-marker{display:none}
+.num{width:38px;height:38px;border-radius:12px;background:var(--purple);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;flex-shrink:0}
+details.lesson .body{padding:2px 22px 20px;border-top:1px solid var(--line)}
+.sec{margin:16px 0}
+.sec h3{font-size:15.5px;margin:0 0 8px;color:#604991}
+.sec ul{margin:4px 0;padding-left:20px}
+.sec li{margin:5px 0;font-size:14px}
+.sec table{width:100%;border-collapse:collapse;font-size:13.5px}
+.sec th,.sec td{border:1px solid var(--line);padding:7px 10px;text-align:left;vertical-align:top}
+.sec th{background:#f2ecfd}
+.en{color:var(--green);font-weight:600}
+.fix{display:flex;gap:10px;align-items:baseline;margin:6px 0;font-size:14px;flex-wrap:wrap}
+.fix .bad{color:var(--red);text-decoration:line-through}
+.fix .good{color:var(--green);font-weight:700}
+.essay{background:#faf8ff;border-left:4px solid var(--purple);border-radius:10px;padding:12px 16px;font-size:14px}
+.essay .cn{color:var(--muted);margin-top:6px;font-size:13px}
+.dlg{margin:4px 0;font-size:14px}
+.dlg b{color:var(--purple);margin-right:6px}
+.spk{border:1px solid #d8cde7;background:#fff;border-radius:99px;padding:1px 9px;font-size:12px;color:#8062d9;cursor:pointer}
+.vrow{display:flex;gap:8px;align-items:baseline;flex-wrap:wrap;padding:6px 0;border-bottom:1px dashed var(--line);font-size:14px}
+.vrow b{font-family:Georgia,serif}
+.quiz{background:#f6f2ff;border:1px solid #e3d7f1;border-radius:14px;padding:14px 18px;margin-top:14px}
+.quiz h4{margin:0 0 8px;font-size:15px;color:#604991}
+details.q{background:#fff;border:1px solid var(--line);border-radius:10px;margin:6px 0}
+details.q summary{padding:9px 14px;cursor:pointer;font-size:14px;list-style:none}
+details.q summary::-webkit-details-marker{display:none}
+details.q .a{padding:2px 14px 10px;border-top:1px dashed var(--line);font-size:13.5px;color:var(--green);font-weight:600}
+.tag{display:inline-block;background:#eae2fa;color:#604991;padding:2px 10px;border-radius:99px;font-size:12px;margin-right:8px}
+.note{color:var(--muted);font-size:12px}
+body{background:#f6f4f0;color:#242b2b}
+body>header{position:static;background:#183a36;color:#fff;padding:28px max(20px,calc((100vw - 1180px)/2));border:0}
+header #cnt{display:block;color:#c1ded3;margin-top:5px}header .links a{background:#244e48;color:#fff}
+main#app{max-width:1180px;padding:28px 18px;margin:auto}
+.lesson-layout{display:grid;grid-template-columns:minmax(235px,1fr) minmax(0,2.9fr);gap:24px;align-items:start}
+.lesson-list{display:grid;gap:8px;position:sticky;top:12px;max-height:95vh;overflow:auto}
+.lesson-list button,.deck button{font:inherit;cursor:pointer;background:white;color:#27403b;border:1px solid #cddbd4;border-radius:10px;padding:8px 12px}
+.lesson-list button{text-align:left;display:grid;gap:5px}.lesson-list span,.lesson-list small{color:#4e6860;font-size:12px}
+.lesson-list button[aria-current=true],.deck button[aria-pressed=true]{background:#dcece4;border-color:#5e8c7e}
+.lesson-heading,.notes,.deck{background:#fff;border:1px solid #d9e4de;border-radius:16px;padding:18px 24px;margin-bottom:16px}
+.lesson-heading h2{font-size:clamp(22px,3vw,32px);line-height:1.25;margin:8px 0}
+.deck{background:#edf5ef}.deck h3{font-size:clamp(18px,2.6vw,26px);line-height:1.4}
+.reviewtop,.review-actions{display:flex;align-items:center;flex-wrap:wrap;gap:8px}.reviewtop strong{margin-right:auto}
+.deck .primary,.review-actions button:first-child{background:#24584e;color:white;border-color:#24584e}
+.answer{background:white;border-left:3px solid #458171;padding:12px 15px;margin:12px 0}.answer p{margin:6px 0}
+.notes>summary{font-weight:700;cursor:pointer}.notes .body{padding:0;margin-top:14px}.sec h3{color:#255f53}
+:focus-visible{outline:3px solid #9a550b;outline-offset:2px}
+@media(max-width:700px){.lesson-layout{grid-template-columns:1fr}.lesson-list{position:static;max-height:220px}.lesson-heading,.notes,.deck{padding:15px}}
+</style>
+
+</head>
+<body>
+<header>
+  <h1>📒 Andy 课堂笔记 <span class="muted small" id="cnt"></span></h1>
+  <div class="links">
+    <a href="https://my.feishu.cn/drive/folder/ZLTqfN7qBlPO1OdB0qOcbcJxnRA?from=space_personal_filelist" target="_blank" rel="noopener">📹 课程回放</a>
+  </div>
+</header>
+<main id="app"></main>
+<script>
+const LESSONS = [
+{
+  id: 1,
+  date: "2026-09-13",
+  title: "英语口语专项提升：疑问句 + 朗读节奏 + 情景对话",
+  subtitle: "Jensen Huang 演讲朗读 · 特殊疑问句/一般疑问句 · 旅游场景对话",
+  sections: [
+    { type:"phrases", title:"🌅 开场输出练习 · How was your week?",
+      items:[
+        {en:"— How was your week?", cn:"— 这周过得怎么样？", note:"回答可以更口语化：Not bad. / Nothing special. / Just casual.（日常、平常）"},
+        {en:"Actually, I didn't have anything special this week.", cn:"其实，我这周没什么特别的。", note:"⭐ actually 放句首更口语化"},
+        {en:"And I have too much work to do.", cn:"而且我有太多工作要做。"},
+        {en:"But I finished it smoothly.", cn:"但我还是顺利完成了。"},
+        {en:"So my mentor praised me.", cn:"所以我的导师夸奖了我。", note:"⚠️ praise /preɪz/ 夸奖（不是 pressed）；也可用 appreciate / admire / compliment"},
+        {en:"And I think this week is not bad overall.", cn:"总的来说，这周还不错。"}
+      ]},
+    { type:"vocab", title:"📚 朗读材料生词（Jensen Huang 斯坦福毕业演讲节选）",
+      items:[
+        {word:"expectation", phon:"/ˌekspekˈteɪʃn/", cn:"n. 预期，期望", note:"动词 expect"},
+        {word:"resilience", phon:"/rɪˈzɪliəns/", cn:"n. 抗挫力，韧性", note:""},
+        {word:"setback", phon:"/ˈsetbæk/", cn:"n. 挫折", note:""},
+        {word:"character", phon:"/ˈkærəktə(r)/", cn:"n. 品格，性格", note:"⚠️ 不是 carrot（胡萝卜）"},
+        {word:"wish upon", phon:"", cn:"祝愿（正式书面语）", note:"wish upon you ample doses of..."},
+        {word:"ample", phon:"/ˈæmpl/", cn:"adj. 大量的，丰富的", note:""},
+        {word:"dose", phon:"/dəʊs/", cn:"n. （药的）一剂，剂量", note:""},
+        {word:"institution", phon:"/ˌɪnstɪˈtjuːʃn/", cn:"n. 机构，院校", note:""},
+        {word:"tuition", phon:"/tjuˈɪʃn/", cn:"n. 学费", note:""}
+      ]},
+    { type:"essay", title:"🗣️ 朗读材料（演讲节选 + 大意）",
+      en:"I think one of my great advantages is that I have very low expectations… People with very high expectations have very low resilience. And unfortunately, resilience matters in success. I don't know how to teach it to you except for I hope suffering happens to you… you want to refine the <b>character</b> of your company, you want greatness out of them, and greatness is not intelligence. Greatness comes from character, and character isn't formed out of smart people, it's formed out of people who suffered… I <b>wish upon</b> you <b>ample doses</b> of pain and suffering.",
+      cn:"📖 段落大意：黄仁勋认为年轻人不应抱过高期望——期望越高，抗挫力（resilience）越低，而抗挫力对成功至关重要。伟大不来自聪明，而来自品格；品格是在苦难中磨炼出来的。"},
+    { type:"tips", title:"🎵 朗读要点（Mike 老师提醒）",
+      items:[
+        {ic:"⏸️", h:"按意群停顿", p:"逗号、句号要停；一个词块（3~5 个词）停一停，如 most of the Stanford graduates / have very high expectations"},
+        {ic:"📈", h:"节奏有起伏", p:"不要平铺直叙地「读」，要真的像「说话」一样，快慢结合"},
+        {ic:"💧", h:"读前先喝水", p:"润湿喉咙，发音更有磁性，读起来也更顺"},
+        {ic:"🔁", h:"先听原声再跟读", p:"模仿原视频的节奏和语调，读熟到能流利说完陌生文章，口语基础就上来了"}
+      ]},
+    { type:"cards", title:"❓ 语法一：特殊疑问句（开放式提问）",
+      items:[
+        {h:"公式", p:"疑问词 + 助动词 + 主语 + 动词原形"},
+        {h:"疑问词 5W1H", p:"what 什么 / who 谁 / where 哪里 / when 何时 / why 为什么 / which 哪一个 / how 怎样"},
+        {h:"可直接接名词", p:"what kind of 哪一类 / which 哪一种 + 名词 → What kind of devices…? Which product model…?"},
+        {h:"助动词", p:"do / does（实义动词句）; am / is / are（be 动词句）; 情态动词 can / could / will / would / should / shall"}
+      ]},
+    { type:"phrases", title:"💼 特殊疑问句 · 外贸实战例句",
+      items:[
+        {en:"Where do you usually find new suppliers?", cn:"你通常在哪里找新供应商？", note:"he 则用 does：Where does he usually find…?"},
+        {en:"Where can you find new suppliers?", cn:"你在哪里可以找到新供应商？", note:"can 表能力"},
+        {en:"Where could you find a new channel?", cn:"您在哪里可以找到新的渠道？", note:"could 更委婉，适合问客户"},
+        {en:"What kind of medical devices are you looking for?", cn:"你在寻找哪一类医疗设备？"},
+        {en:"Which product model fits your project best?", cn:"哪一款产品型号最适配你的项目？"},
+        {en:"Who is responsible for purchasing on your team?", cn:"你们团队谁负责采购？", note:"responsible for purchasing 负责采购"},
+        {en:"When do you expect to finalize this project?", cn:"你预计什么时候敲定这个项目？", note:"expect 预期；finalize 敲定"},
+        {en:"Why is the performance of this device so important to you?", cn:"为什么这台设备的性能对你们如此重要？"},
+        {en:"How do you evaluate a new supplier of medical products?", cn:"你们如何评估医疗产品的新供应商？", note:"evaluate /ɪˈvæljueɪt/ 评估"},
+        {en:"How do you deal with unexpected situations?", cn:"你如何处理突发（意料之外）的情况？", note:"unexpected = un（不）+ expected"}
+      ]},
+    { type:"phrases", title:"✅ 语法二：一般疑问句（Yes/No 问句）",
+      note:"把助动词 / 情态动词 / be 动词提到句首即可",
+      items:[
+        {en:"Are you interested in our medical devices?", cn:"你对我们的医疗设备感兴趣吗？", note:"主语是 you → 用 are"},
+        {en:"Is your team ready for the new project?", cn:"你们团队准备好新项目了吗？"},
+        {en:"Could you share your target requirements?", cn:"您可以告知您的目标需求吗？", note:"⭐ share 比 tell 更委婉、更商务"},
+        {en:"Would you consider our test samples?", cn:"您会考虑我们的测试样品吗？"},
+        {en:"Should we send you the quotation this week?", cn:"我们这周应该把报价发给您吗？"},
+        {en:"Will you place the order next month?", cn:"你们下个月会下订单吗？", note:"place the order 下单"},
+        {en:"Shall we arrange an online meeting?", cn:"要不我们安排一次线上会议？", note:"⚠️ shall 只能用于 I / we"}
+      ]},
+    { type:"vocab", title:"🧰 高频口语表达（商业 + 日常通用）",
+      items:[
+        {word:"I want to…", phon:"", cn:"我想……", note:"I wanna go home."},
+        {word:"I'm not used to…", phon:"", cn:"我不习惯……", note:"I'm not used to this weather."},
+        {word:"I'm not sure if…", phon:"", cn:"我不确定我能否……", note:"商务谈判不能拍板时的缓冲句"},
+        {word:"I'm dying to…", phon:"", cn:"我超想做……", note:"只用于亲密朋友间"},
+        {word:"I hope I can…", phon:"", cn:"我希望我能……", note:"让步、表达善意"},
+        {word:"obviously", phon:"/ˈɒbviəsli/", cn:"显然，很明显", note:"老外高频口头禅"},
+        {word:"but you know what", phon:"", cn:"不过你知道吗", note:"转折，引出自己的诉求"},
+        {word:"exactly", phon:"", cn:"没错，正是", note:"先肯定客户的话"},
+        {word:"awesome", phon:"/ˈɔːsəm/", cn:"太棒了", note:"回答 How are you? 也可以用"},
+        {word:"tough", phon:"", cn:"棘手的，难熬的", note:"My recent job is tough."},
+        {word:"convenient", phon:"", cn:"方便的", note:"It's convenient to do…"},
+        {word:"reliable", phon:"", cn:"可靠的", note:"reliable supplier 可靠的供应商"},
+        {word:"complicated", phon:"", cn:"复杂的", note:"solve complicated situations"}
+      ]},
+    { type:"dialogue", title:"🧳 情景对话示范：旅游景点偶遇外国朋友",
+      lines:[
+        {who:"Andy", en:"Hi, I'm Andy. Nice to meet you.", cn:"（先自报姓名，不要上来就问对方名字）"},
+        {who:"Mike", en:"Yes, Andy. Nice talking to you too.", cn:""},
+        {who:"Andy", en:"You look great. It's your first time traveling in Beijing?", cn:"（开场加一句陈述/夸赞，再自然提问）"},
+        {who:"Mike", en:"Yeah, this is my first time in Beijing.", cn:""},
+        {who:"Andy", en:"Sounds great. What impressed you most during your trip?", cn:"（最让你印象深刻的是什么？）"},
+        {who:"Mike", en:"The Great Wall. It is astonishing — so huge, it's amazing.", cn:""},
+        {who:"Andy", en:"Is it different from what you imagined before coming here?", cn:""},
+        {who:"Mike", en:"Yeah, big difference! I only saw pictures on Google. I thought it was big, but not THIS big.", cn:""},
+        {who:"Andy", en:"There are many delicious foods in this city. Have you tried Peking Duck yet?", cn:""},
+        {who:"Mike", en:"Yeah, I tried it twice! I'd recommend it to my friends. But I don't like the smell of the bean juice (豆汁).", cn:""},
+        {who:"Andy", en:"Would you recommend Peking Duck to your friends back in the UK?", cn:""},
+        {who:"Mike", en:"Absolutely! Will definitely try it again next time I come to China.", cn:""},
+        {who:"Andy", en:"Have a nice day!", cn:""},
+        {who:"Mike", en:"You too, Andy. So kind of you!", cn:""}
+      ]},
+    { type:"tips", title:"💡 情景对话技巧总结",
+      items:[
+        {ic:"👋", h:"先开场白，别直接甩问题", p:"Hi, I'm Andy. Nice to meet you. 日常场景越 casual 越好"},
+        {ic:"🙅", h:"不要「查户口」式连环问", p:"问题要围绕情绪和交流，不然会显得无聊、过度打听"},
+        {ic:"🌉", h:"回应对方答案，拉近距离", p:"比如对方说来自巴西，就聊足球、咖啡"},
+        {ic:"🔄", h:"用 What if… 转换话题", p:"聊熟之后设想情景：What if your girlfriend gets angry during the trip? 自然不唐突"}
+      ]},
+    { type:"tips", title:"📌 课后任务 & 下节课预告",
+      items:[
+        {ic:"🎧", h:"听力作业", p:"每周一节课，大部分时间靠自己做作业"},
+        {ic:"❓", h:"带着问题来上课", p:"把一周积累的问题攒到课上一次性问；没问题就当堂测试"},
+        {ic:"📖", h:"下节课内容", p:"陈述句造句法（今天已学会提问，下节学怎么「说」）"},
+        {ic:"🔁", h:"持续练习", p:"疑问句框架已掌握，接下来就靠多读多练形成肌肉记忆"}
+      ]}
+  ]
+},
+{
+  id: 2,
+  date: "2026-09-19",
+  title: "陈述句造句：四句话表达框架 + iPhone Duo 朗读",
+  subtitle: "browse/scroll 辨析 · 公司实战问句复习 · 日常四大场景模板",
+  sections: [
+    { type:"phrases", title:"🌅 热身对话 · How was your week?",
+      items:[
+        {en:"— How was your week?", cn:"— 这周过得怎么样？", note:"Andy: So so tired. 可以再说说原因"},
+        {en:"I have to learn a lot of new knowledge about medical devices.", cn:"我要学很多医疗器械的新知识。"},
+        {en:"The workflow of the insufflation system is a little difficult to understand.", cn:"气腹机的工作流程有点难理解。", note:"insufflation system 气腹机（建立气腹的设备）"},
+        {en:"Technology is evolving fast, so I need to keep learning.", cn:"技术日新月异，所以我需要不断学习。", note:"⭐ 「日新月异」= Technology is evolving fast / changing rapidly"},
+        {en:"I am still a newcomer in this industry.", cn:"我在这个行业还是个新人。", note:"Mike 鼓励：Take your time. 慢慢来，不用急"}
+      ]},
+    { type:"vocab", title:"📚 朗读材料生词（iPhone Duo 产品介绍视频）",
+      items:[
+        {word:"component", phon:"/kəmˈpəʊnənt/", cn:"n. 部件，元件", note:"铰链由 100 多个部件组成"},
+        {word:"pixel", phon:"/ˈpɪksəl/", cn:"n. 像素", note:"48-megapixel selfies 4800 万像素自拍"},
+        {word:"hinge", phon:"/hɪndʒ/", cn:"n. 铰链", note:""},
+        {word:"torque", phon:"/tɔːk/", cn:"n. 扭矩", note:"the right amount of torque 恰到好处的扭矩"},
+        {word:"display", phon:"/dɪˈspleɪ/", cn:"n. 显示屏", note:"inner display 内屏"},
+        {word:"scroll", phon:"/skrəʊl/", cn:"v. 往下滑，刷（视频）", note:"scroll through videos / scroll down"},
+        {word:"browse", phon:"/braʊz/", cn:"v. 浏览（网页/目录/屏幕）", note:"browser n. 浏览器"},
+        {word:"snap", phon:"/snæp/", cn:"n./v. 咔哒声；合上", note:"a satisfying snap 令人满足的咔哒声"},
+        {word:"dual batteries", phon:"/ˈdjuːəl ˈbætriz/", cn:"双电池", note:""},
+        {word:"vapor chamber", phon:"/ˈveɪpə ˈtʃeɪmbə/", cn:"散热均热板", note:""}
+      ]},
+    { type:"cards", title:"🔍 browse vs scroll 辨析（Mike 讲解）",
+      items:[
+        {h:"scroll", p:"往下滑、刷视频刷手机：scroll through videos / scroll down"},
+        {h:"browse", p:"浏览屏幕、网页、目录：browse the catalog / browse our website"},
+        {h:"💡 医疗场景用法", p:"医生在屏幕上 browse 查看穿刺针的位置：browse where the needle is"},
+        {h:"✅ Andy 佳句", p:"Distributors can browse our catalog of laparoscopic devices online. 分销商可在线浏览我们的腹腔镜产品目录"}
+      ]},
+    { type:"phrases", title:"💼 问句复习 + 公司场景实战问句",
+      items:[
+        {en:"Do you work with laparoscopic medical devices?", cn:"你们做腹腔镜医疗器械吗？", note:"一般疑问句"},
+        {en:"Have you visited our product showroom before?", cn:"您以前参观过我们的产品展厅吗？", note:"⚠️ 现在完成时：Have you visited/seen…"},
+        {en:"What kind of medical products are you interested in?", cn:"您对哪类医疗产品感兴趣？", note:"特殊疑问句"},
+        {en:"Where is your company located?", cn:"贵公司位于哪里？"},
+        {en:"How long have you been in this industry?", cn:"您在这个行业多久了？"},
+        {en:"When will you go back to your homeland?", cn:"您什么时候回国？"},
+        {en:"Could I show you our new insufflation system?", cn:"我可以给您展示一下我们的新气腹机吗？", note:"showroom / catalog 场景超实用"},
+        {en:"Would you like to have a look at our product catalog?", cn:"您想看看我们的产品目录吗？"}
+      ]},
+    { type:"cards", title:"⭐ 本课核心：陈述句「四句话框架」",
+      items:[
+        {h:"第 1 句 · 情绪 + 事实", p:"先讲感受再讲事：You know, today was so busy and I feel so tired."},
+        {h:"第 2 句 · 数字 + 清单", p:"说清做了几件事：I did three big things today. First… Second… Third…"},
+        {h:"第 3 句 · 挑一件说原因", p:"挑感触最深的一件，用 because 展开一句"},
+        {h:"第 4 句 · 收尾", p:"回到情绪或下一步：I am so tired, I just want to go to bed. / Next time I want to…"},
+        {h:"⚠️ 寒暄原则", p:"社交场景说 3~4 句就够。说五六句太详细，反而让人觉得不想跟你聊"},
+        {h:"🎯 刻意训练", p:"先把框架练成默认系统（像电脑的 XP 系统），熟练后自然会蹦出自己的句子"}
+      ]},
+    { type:"dialogue", title:"🎬 四大场景实战（提问 + Andy 范文）",
+      lines:[
+        {who:"提问", en:"What do you do today? / How was your day?", cn:"今天过得怎么样？"},
+        {who:"Andy", en:"Today I read medical product documents at home. It was meaningful because I improved my product knowledge. After that, I want to practice my English speaking.", cn:"场景① 今天做了什么"},
+        {who:"提问", en:"What did you eat today?", cn:"今天吃了什么？"},
+        {who:"Andy", en:"For lunch I had a delicious meal. I ate rice with chicken. It was simple because I wanted an easy meal at home. Next time I want to eat dumplings.", cn:"场景② 吃饭（for breakfast / lunch / dinner）"},
+        {who:"提问", en:"What do you like doing in your free time?", cn:"空闲时间喜欢做什么？"},
+        {who:"Andy", en:"In my free time I love going cycling. I usually ride my bike in the park on weekends. It is wonderful because it clears my mind. This weekend I want to ride to the lake.", cn:"场景③ 爱好（free time / spare time）"},
+        {who:"提问", en:"What is life like in your city? / Where do you live?", cn:"你所在的城市生活怎么样？"},
+        {who:"Andy", en:"I live in Suzhou, so I usually explore classical gardens on my holidays. The good thing is it has beautiful ancient scenery, but it is quite dry in summer. I prefer quiet old streets to crowded shopping malls because they help me connect with history. If I have more time, I want to ride my bike along the city canals.", cn:"场景④ 城市（prefer A to B；connect with history 是 Mike 升级版）"}
+      ]},
+    { type:"fix", title:"🔧 本课错句纠正",
+      items:[
+        {bad:"I ate rice with chickens.", good:"I ate rice with chicken.", cn:"chicken 表示「鸡肉」时是不可数名词"},
+        {bad:"I wanted a easy meal.", good:"I wanted an easy meal.", cn:"easy 以元音音素开头，要用 an"},
+        {bad:"For lunch I felt comfortable.", good:"The food was delicious. / I feel great about this food.", cn:"comfortable 不能描述食物；delicious / yummy / I feel + 形容词 + about… 万能句"},
+        {bad:"ride a more far distance", good:"ride a longer distance / ride farther", cn:"修饰距离用 far → farther；距离「更长」用 longer"},
+        {bad:"Have you see our showroom before?", good:"Have you seen / visited our showroom before?", cn:"现在完成时：have + 过去分词"}
+      ]},
+    { type:"tips", title:"📌 课后作业",
+      items:[
+        {ic:"✍️", h:"框架练习", p:"用「四句话框架」说一说你明天一天的安排（口头 + 书面各一遍）"},
+        {ic:"🎤", h:"朗读作业", p:"iPhone Duo 产品介绍稿，模仿视频语调起伏，3 分钟内讲完"},
+        {ic:"🔗", h:"造句作业", p:"用 browse 和 scroll 各造 2 个贴合医疗器械产品的句子"},
+        {ic:"📖", h:"词汇", p:"components / pixel / hinge / torque 等电子产品词，介绍医疗设备时同样用得上"}
+      ]}
+  ]
+},
+{
+  id: 3,
+  date: "2026-10-11",
+  title: "场景对话实战：咖啡厅 + 酒店入住 + 公司介绍与小演讲",
+  subtitle: "出差生存英语 · not only… but also 句型 · 1分钟主题演讲 · Free talk 心法",
+  sections: [
+    { type:"phrases", title:"🌅 热身对话 · 假期返工",
+      items:[
+        {en:"— How was your holiday?", cn:"— 假期过得怎么样？", note:"Andy: Nothing interesting, I just rested at home. 宅家也不错，避免人挤人"},
+        {en:"I had to go to work because of the adjustment of the holiday.", cn:"因为调休，我昨天还得上班。", note:"adjustment of the holiday 调休"},
+        {en:"I need to deal with too much work.", cn:"我要处理太多工作。"},
+        {en:"It is mentally draining.", cn:"很费神。", note:"⭐ 「费神」的地道说法（Andy 原句 a waste of my mind 已被纠正）"},
+        {en:"I need to make everything back on track.", cn:"我要让一切回到正轨。"},
+        {en:"I am still getting used to the pace of work.", cn:"我还在适应工作节奏。"}
+      ]},
+    { type:"tips", title:"🧪 课前测试：疑问句规则自测（Andy 全对 ✅）",
+      items:[
+        {ic:"✅", h:"助动词后接原形", p:"What did you do? / How long did you stay? —— did 已体现过去时，后面动词必须用原形"},
+        {ic:"✅", h:"情态动词后接原形", p:"Can/Could he play…? —— can 和 could 都是情态动词，后面接动词原形"},
+        {ic:"✅", h:"do/does 与 be 动词不混用", p:"Where does she go?（一般现在时）/ Where is she going?（现在进行时 be + doing）"},
+        {ic:"✅", h:"how 家族辨析", p:"how far 多远（距离） / how many 多少（可数数量） / how long 多长时间 / how often 多频繁（频率）"},
+        {ic:"⚠️", h:"小心干扰词", p:"连词成句时，多余的词反而可能是误导，先抓句子主干"}
+      ]},
+    { type:"vocab", title:"☕ 场景一：咖啡厅词汇",
+      items:[
+        {word:"menu", phon:"/ˈmenjuː/", cn:"n. 菜单", note:""},
+        {word:"espresso", phon:"/eˈspresəʊ/", cn:"n. 浓缩咖啡", note:""},
+        {word:"americano", phon:"/əˌmerɪˈkɑːnəʊ/", cn:"n. 美式咖啡", note:""},
+        {word:"latte", phon:"/ˈlɑːteɪ/", cn:"n. 拿铁", note:""},
+        {word:"cappuccino", phon:"/ˌkæpuˈtʃiːnəʊ/", cn:"n. 卡布奇诺", note:""},
+        {word:"mocha", phon:"/ˈmɒkə/", cn:"n. 摩卡", note:""},
+        {word:"matcha", phon:"/ˈmætʃə/", cn:"n. 抹茶", note:""},
+        {word:"size", phon:"/saɪz/", cn:"n. 杯型（small / medium / large）", note:"middle size 口语也常说"},
+        {word:"sugar", phon:"/ˈʃʊɡə(r)/", cn:"n. 糖", note:"half sugar / 50% sugar 半糖"},
+        {word:"bill", phon:"/bɪl/", cn:"n. 账单", note:"Can I have the bill, please?"}
+      ]},
+    { type:"phrases", title:"☕ 咖啡厅高频句",
+      items:[
+        {en:"Can I have a menu?", cn:"能给我一份菜单吗？", note:"⭐ 老外高频表达：Can I have… 比 I want 更地道"},
+        {en:"What do you recommend?", cn:"你有什么推荐？", note:"recommend /ˌrekəˈmend/ 推荐"},
+        {en:"I would like a large latte with half sugar, please.", cn:"我要一杯大杯拿铁，半糖。", note:"⭐ with 连接附加要求；50% sugar 也可以"},
+        {en:"Would you like some sugar?", cn:"要加糖吗？"},
+        {en:"For here or to go?", cn:"堂食还是外带？"},
+        {en:"Can I pay by card / WeChat / Alipay?", cn:"我可以刷卡 / 微信 / 支付宝支付吗？"},
+        {en:"Can I have the bill, please?", cn:"请给我账单。"},
+        {en:"No, that is all. / Anything else? — No, thanks.", cn:"就这些，谢谢。"}
+      ]},
+    { type:"dialogue", title:"☕ 咖啡厅对话示范（完整模拟）",
+      lines:[
+        {who:"店员", en:"Hello, sir. How many people?", cn:""},
+        {who:"Andy", en:"Just one person. Can I have the menu?", cn:""},
+        {who:"店员", en:"Sure. What would you like to drink?", cn:""},
+        {who:"Andy", en:"What do you recommend?", cn:""},
+        {who:"店员", en:"The latte is very popular. Would you like to try it?", cn:""},
+        {who:"Andy", en:"OK, I would like a large latte with half sugar, please.", cn:"⭐ 大杯拿铁半糖"},
+        {who:"店员", en:"Anything else?", cn:""},
+        {who:"Andy", en:"No, thanks. Can I have a glass of water?", cn:""},
+        {who:"店员", en:"Sure. For here or to go?", cn:""},
+        {who:"Andy", en:"For here. Can I pay by card?", cn:""},
+        {who:"店员", en:"Absolutely. That is 25 yuan.", cn:""}
+      ]},
+    { type:"vocab", title:"🏨 场景二：酒店入住词汇",
+      items:[
+        {word:"reception", phon:"/rɪˈsepʃn/", cn:"n. 前台", note:""},
+        {word:"reservation", phon:"/ˌrezəˈveɪʃn/", cn:"n. 预定（已含预留房间之意）", note:""},
+        {word:"passport", phon:"/ˈpɑːspɔːt/", cn:"n. 护照", note:""},
+        {word:"key card", phon:"/kiː kɑːd/", cn:"n. 房卡", note:""},
+        {word:"floor", phon:"/flɔː(r)/", cn:"n. 楼层", note:"on the third floor 在三楼"},
+        {word:"check in / check out", phon:"/tʃek ɪn / aʊt/", cn:"入住 / 退房", note:"What time is check out?"},
+        {word:"fill in", phon:"/fɪl ɪn/", cn:"v. 填写", note:""},
+        {word:"include", phon:"/ɪnˈkluːd/", cn:"v. 包含", note:"Is breakfast included?"},
+        {word:"wake up call", phon:"/weɪk ʌp kɔːl/", cn:"n. 叫醒服务", note:""},
+        {word:"double / twin room", phon:"/ˈdʌbl / twɪn ruːm/", cn:"大床房 / 双床房", note:"standard room 标准房"}
+      ]},
+    { type:"phrases", title:"🏨 酒店入住高频句",
+      items:[
+        {en:"I would like to check in.", cn:"我要办理入住。", note:"⭐ 更完整：I would like to have / to do"},
+        {en:"I have a reservation under the name Wang.", cn:"我用王的名字预定了一间房。", note:"under the name… 以…的名字"},
+        {en:"Can I have your passport?", cn:"请出示护照。", note:"回答：Sure, here you are."},
+        {en:"Is breakfast included?", cn:"包含早餐吗？", note:"⭐ 被动语态 included；breakfast 不可数用 is"},
+        {en:"What time is check out?", cn:"几点退房？", note:"通常 before 12 (noon)"},
+        {en:"Can I have a wake up call at seven o clock?", cn:"能明天早上 7 点叫醒我吗？"},
+        {en:"Here is your key card. Room 305 on the third floor.", cn:"这是您的房卡，305 房间在三楼。"}
+      ]},
+    { type:"dialogue", title:"🏨 酒店入住对话示范（完整模拟）",
+      lines:[
+        {who:"前台", en:"Hello, sir. What can I do for you?", cn:""},
+        {who:"Andy", en:"I would like to check in.", cn:""},
+        {who:"前台", en:"Do you have a reservation?", cn:""},
+        {who:"Andy", en:"Yes, I have a reservation for a double room under the name Andy.", cn:""},
+        {who:"前台", en:"Can I have your passport?", cn:""},
+        {who:"Andy", en:"Sure, here you are.", cn:""},
+        {who:"前台", en:"How many nights would you like to stay?", cn:""},
+        {who:"Andy", en:"For two nights. Is breakfast included?", cn:""},
+        {who:"前台", en:"Yes, it is. Breakfast is from 7 am to 10 am.", cn:""},
+        {who:"Andy", en:"Can I have a wake up call tomorrow at 7 am?", cn:""},
+        {who:"前台", en:"No problem. Here is your key card. Room 305 on the third floor.", cn:""},
+        {who:"Andy", en:"Thank you. What time is check out?", cn:""},
+        {who:"前台", en:"Before twelve. Have a good day!", cn:""}
+      ]},
+    { type:"essay", title:"🏭 公司介绍范文（书面版 + 口语版）",
+      en:"We are a manufacturer of medical devices and implantable medical consumables. Our main market is Europe. We hold a 50% local market share, yet we keep expanding our customer base. Our products meet strict European medical certification standards such as CE and MHRA, so many hospitals are willing to cooperate with us. Our products not only have stable quality but also have competitive pricing. Customers who choose us can get one-stop medical solutions. If you partner with us, you will receive professional after-sales support. We have a wide product portfolio.",
+      cn:"📖 口语版（Free talk 用，Andy 实测）：Microcure Medical is a medical device manufacturer based in Suzhou. We focus on Class II and Class III minimally invasive surgical products, including surgical consumables and the intelligent insufflation system. I work here as an overseas business trainee. My job is to find potential distributors in the UK and build partnerships globally.（迈科奇医疗位于苏州，主营二、三类微创外科产品，我是海外业务管培生，负责在英国等地开发经销商。）"},
+    { type:"phrases", title:"🔗 语法重点：not only… but also…（并列递进）",
+      items:[
+        {en:"Our products are not only safe but also cost-effective.", cn:"我们的产品不仅安全，而且性价比高。", note:"⭐ 性价比高 = cost-effective / competitive pricing"},
+        {en:"The factory can not only make medical devices but also produce implant consumables.", cn:"工厂不仅能做医疗设备，还能生产植入耗材。"},
+        {en:"We provide not only high-quality goods but also professional after-sales service.", cn:"我们不仅提供高质量产品，还提供专业的售后服务。"},
+        {en:"This material is not only durable but also meets European medical standards.", cn:"这种材料不仅耐用，还符合欧洲医疗标准。"},
+        {en:"Our team can not only answer your questions but also offer custom solutions.", cn:"我们团队不仅能答疑，还能提供定制方案。"},
+        {en:"Price is a key factor in this market.", cn:"价格是这个市场的关键因素。", note:"Mike 点评：耗材行业同质化严重，价格是 key factor"}
+      ]},
+    { type:"essay", title:"🎤 小演讲示范①：我的国庆假期（1分钟）",
+      en:"I would like to talk about my last National Day holiday. Firstly, I decided not to travel anywhere and just stay at home because I wanted a wonderful break from busy work. Then I kept a normal routine. I sorted out work documents and practiced my English these days. Also, I cooked simple meals and listened to music to relieve my stress. More importantly, I rode a bike with my close friends. So this quiet holiday helped me recharge and feel ready for new upcoming challenges.",
+      cn:"📖 关键词演讲法：先列 3 个关键词（假期/实习/感受），每个词「加料」——什么时候、和谁、为什么、感受。好词：unwind 放松 / recharge 充电 / relieve stress 减压"},
+    { type:"essay", title:"🎤 小演讲示范②：介绍我的家乡（1分钟）",
+      en:"I would like to talk about my hometown, Tongcheng in Anhui province. Firstly, it is famous for the Tongcheng School of Literature, which not only shaped ancient Chinese writing styles but also left precious cultural influence. And then it has beautiful countryside and ancient architecture. Many old streets and houses are well preserved for visitors. Also, local people are friendly and warm-hearted, and there is delicious traditional food with unique flavors. So even though it is not a big city, it is a charming place full of history and warmth.",
+      cn:"📖 结构：讲三个方面（文化/风景/人情）+ 每个方面加料 + and / but / so + not only… but also 串联。Mike 点评：语调要起伏，简单句快说、长句慢说"},
+    { type:"fix", title:"🔧 本课错句纠正",
+      items:[
+        {bad:"Is breakfast include?", good:"Is breakfast included?", cn:"被动语态；breakfast 不可数 → 用 is"},
+        {bad:"I would like have a latte.", good:"I would like to have a latte.", cn:"would like to do，to 不能丢"},
+        {bad:"The work is a waste of my mind.", good:"It is mentally draining.", cn:"「费神」地道说法：mentally draining / it drains my energy"},
+        {bad:"Is breakfast and lunch include?", good:"Are breakfast and lunch included?", cn:"两项并列用复数 → are"}
+      ]},
+    { type:"tips", title:"💬 Free talk 心法（Mike 点评精华）",
+      items:[
+        {ic:"💗", h:"感受先行", p:"先直接回答感受，再展开：I think managing a team is a challenge for me, but I love it."},
+        {ic:"🧩", h:"拆分三部分", p:"I think there are three parts to it. 先给框架，再逐个关键词加料（什么时候/和谁/为什么/感受）"},
+        {ic:"🤝", h:"真诚 > 客套", p:"英语没到流利程度时，真诚表达最打动人：不喜欢就说 Actually, I just want to be an individual."},
+        {ic:"📈", h:"新词", p:"rewarding 有意义的、有回报的；individual 独立的个人"},
+        {ic:"🎯", h:"Mike 总诊断", p:"语法基础已过关 ✅ 现在最缺流利度和「说得精彩」→ 多听多跟读模仿（老说一句你跟一句），下节课纯 Free talk 深度练反应"}
+      ]}
+  ]
+},
+{
+  id: 4,
+  date: "2026-10-25",
+  title: "全英文实战：职场求助 + 闲聊团建 + 三大深度话题",
+  subtitle: "无 PPT 纯对话训练 · 情绪价值 · 状语从句 · 演讲上价值",
+  sections: [
+    { type:"phrases", title:"🌅 热身 · 本周新鲜事",
+      items:[
+        {en:"I had a video conference with a customer last night.", cn:"昨晚我和客户开了视频会议。", note:"UK customer 英国客户"},
+        {en:"It was my first time having a video meeting with our customer.", cn:"这是我第一次和客户开视频会议。"},
+        {en:"I was mostly listening, but next time I need to host the meeting.", cn:"我主要在听，但下次我需要主持。", note:"host the meeting 主持会议"},
+        {en:"I have to adapt to it.", cn:"我必须适应它。"}
+      ]},
+    { type:"phrases", title:"💼 场景一：职场新人求助（疑问句实战）",
+      items:[
+        {en:"I am starting to work on the business report. I am not sure how to work it out, so could you give me some guidance?", cn:"我开始做这份业务报告了，不确定怎么做，能给我一些指导吗？", note:"⭐ 开场先说明来意"},
+        {en:"What aspects do I need to focus on primarily?", cn:"我主要需要关注哪些方面？", note:"primarily 主要地"},
+        {en:"Where can I find the sales data?", cn:"我在哪里可以找到销售数据？", note:"公司有自己的 CRM / database 系统"},
+        {en:"How can I access the database? / I do not have the account yet.", cn:"我怎么登录数据库？我还没有账号。"},
+        {en:"Is there a clear deadline for the submission?", cn:"提交有明确的截止日期吗？", note:"deadline 截止日期；submission 提交"},
+        {en:"Do we have a standard PPT template available?", cn:"我们有标准的 PPT 模板吗？", note:"template 模板"},
+        {en:"If I run into other questions, may I come to confirm with you again?", cn:"如果遇到其他问题，我可以再来跟你确认吗？", note:"回答：Sure, I got your back. 当然，我给你兜底 👍"},
+        {en:"Could you do me a favor?", cn:"能帮个忙吗？", note:"求助万能开场"}
+      ]},
+    { type:"dialogue", title:"💼 场景一对话示范（新人问同事怎么写报告）",
+      lines:[
+        {who:"Andy", en:"Hi Mike, I am starting to work on the business report. I am not sure how to work it out, so could you give me some guidance?", cn:"⭐ 开场：说明来意 + 请求帮助"},
+        {who:"Mike", en:"Sure. What is the report about?", cn:""},
+        {who:"Andy", en:"It focuses on marketing. What aspects do I need to focus on?", cn:""},
+        {who:"Mike", en:"First, collect the information and find what product you want to promote. For the first version, that is enough.", cn:""},
+        {who:"Andy", en:"Where can I find the sales data?", cn:""},
+        {who:"Mike", en:"We have our own CRM system. Log in and you will find all the customer data.", cn:""},
+        {who:"Andy", en:"Is there a clear deadline for the submission?", cn:""},
+        {who:"Mike", en:"Finish it this week, so next week we can set the strategy meeting.", cn:""},
+        {who:"Andy", en:"Perfect. If I run into other questions, may I come to confirm with you again?", cn:""},
+        {who:"Mike", en:"Sure, I got your back.", cn:"⭐ 给你兜底（很地道的职场暖句）"}
+      ]},
+    { type:"tips", title:"🧭 Mike 的职场提问清单（开会/问事通用）",
+      items:[
+        {ic:"📍", h:"问地点", p:"Where is the database? / Where can I find…?"},
+        {ic:"🕐", h:"问时间", p:"When do I need to finish? / Is there a deadline?"},
+        {ic:"👤", h:"问对象", p:"Who should I give it to? / Who is responsible for each part?"},
+        {ic:"📝", h:"问内容", p:"What do I need to do? / What aspects should I focus on?"},
+        {ic:"💡", h:"Andy 表现点评", p:"疑问句全部能反应过来 ✅ 只是慢几拍——不是英语问题，是「在思考问什么」。多练就能提速"}
+      ]},
+    { type:"phrases", title:"🎉 场景二：团建咨询（朋友式闲聊）",
+      items:[
+        {en:"Have you heard about the team building this weekend?", cn:"你听说这周末的团建了吗？"},
+        {en:"I am really keen to come!", cn:"我很想去！", note:"⭐ keen /kiːn/ 热衷的，比 interested 更有热情"},
+        {en:"What time do we start and finish?", cn:"几点集合、几点结束？", note:"口语直接说法，不用 could you tell me…"},
+        {en:"Is there anything I need to bring along?", cn:"我需要带什么东西吗？"},
+        {en:"Is everything paid by the company? Will food be provided?", cn:"费用公司全包吗？管饭吗？"},
+        {en:"I will definitely bring my coat. Thanks for the reminder!", cn:"我一定带上外套，谢谢提醒！", note:"⭐ 先回应对方，再问下一个问题"},
+        {en:"Honestly, I originally planned to take it easy this weekend, but if a lot of people are going, I will come along.", cn:"说实话，我本来这周末想轻松度过的，但如果大家都去，那我也去。"},
+        {en:"I am looking forward to it!", cn:"我很期待！"}
+      ]},
+    { type:"dialogue", title:"🎉 场景二对话示范（注意星标 = 情绪反应）",
+      lines:[
+        {who:"Andy", en:"Hey Mike, have you heard about the team building this weekend?", cn:""},
+        {who:"Mike", en:"Yeah! Do you want to go?", cn:""},
+        {who:"Andy", en:"I am really keen to come! Really? We are going to Shanghai? Sounds great! What time do we start and finish?", cn:"⭐ 连续情绪反应：Really? / Sounds great!"},
+        {who:"Mike", en:"We gather at 8 pm on the first day and come back Monday evening.", cn:""},
+        {who:"Andy", en:"Oh my god, that is a long trip! Is there anything I need to bring along?", cn:"⭐ Oh my god 惊讶情绪"},
+        {who:"Mike", en:"Just bring a jacket. It is only 10 to 15 degrees there.", cn:""},
+        {who:"Andy", en:"Really? I will definitely bring my coat. Thanks for the reminder! Just a quick question — is everything paid by the company?", cn:"⭐ 先回应（要带我肯定带），再问问题"},
+        {who:"Mike", en:"Yes, the company covers the hotel and all meals.", cn:""},
+        {who:"Andy", en:"I am looking forward to it! Honestly, I originally planned to take it easy this weekend, but if a lot of people are going, I will come along.", cn:""},
+        {who:"Mike", en:"Cool, see you there!", cn:""}
+      ]},
+    { type:"tips", title:"💬 闲聊心法：朋友聊天 ≠ 商务报告",
+      items:[
+        {ic:"🎯", h:"用副词，不用长句", p:"honestly / actually / seriously 开头即可；别用 could you tell me…（太正式）"},
+        {ic:"🔥", h:"给情绪反应（情绪价值）", p:"Really? / Oh my god! / Sounds great! —— 老外都这样聊，聊天才不会「死」"},
+        {ic:"↩️", h:"先回应，再问下一个问题", p:"对方说完 → 先给反应/感谢（Thanks for the reminder!）→ 再问。别连环追问"},
+        {ic:"🗂️", h:"可问的问题库", p:"包不包餐？带什么？能不能带朋友？几点集合？住几晚？—— 都是闲聊好素材"}
+      ]},
+    { type:"essay", title:"🎤 深度话题①：完美周末（状语从句实战）",
+      en:"If I get a real break, my ideal holiday would be pretty slow and totally unplanned. I would wake up naturally and wander out for a nice walk while the air is still fresh. I will not rush anywhere because I do not set alarms or tight schedules. Even if I only do simple things like baking, listening to music and reading books, I will feel fully recharged.",
+      cn:"📖 句型重点：if / when / even if / because 状语从句。⭐ because 放主句后面（I do this because…），不能先说 because。好词：sleep in 睡懒觉 / wander 闲逛 / recharge 充电 / unwind 放松"},
+    { type:"essay", title:"🎤 深度话题②：计划赶不上变化（讲故事结构）",
+      en:"Just last week, I had prepared for a video call with our client. When I got ready to go through the product presentation, they suddenly brought up a whole new set of technical questions that we had not prepared before. While I was trying to answer those questions, they also changed the timeline for the sample delivery. Honestly, I felt a bit disorganized at that moment because I did not expect so many new requests at once. But thankfully, I paused to take notes and sort out their requirements. Fortunately, after the call, I rearranged my task list immediately. That is why I try to stay flexible and keep some spare time for surprises.",
+      cn:"📖 Mike 的故事框架：什么事 → 发生了什么 → 结果如何 → 怎么解决的 → 学到什么/下次怎么准备。⭐ 先说简单句（主谓宾），再说复杂句，更有层次；感受要直白：I felt so scared / I did not know what to do；转折用 but thankfully / fortunately"},
+    { type:"essay", title:"🎤 深度话题③：什么是成功的人生（演讲上价值）",
+      en:"For me, a good and successful life is really about freedom over my time. Actually, honestly, I still hope to do meaningful work and earn enough to live comfortably, but I never want my job to completely take over my daily life. Have you ever felt that you are constantly rushed and just dragged along by endless tasks? If I can truly decide when I work and when I slow down, and keep enough time for the little things I enjoy, I will feel fulfilled. Even when I am busy with work, as long as I can set my own pace instead of being pushed by others, that is exactly the kind of life I am pursuing. Is that not something we all secretly want?",
+      cn:"📖 Mike 的演讲心法：由浅入深，先讲生活共鸣点 → 用问句引入观点（Have you ever felt…?）→ 结尾再升一层。⭐ 副词清单：actually 事实上 / basically 基本上 / probably 大概 / obviously 显然 / seriously 说真的 / normally 通常 / usually / often / seldom 很少 / rarely 几乎不"},
+    { type:"fix", title:"🔧 本课纠正",
+      items:[
+        {bad:"To be honest, I planned to take it easy…", good:"Honestly, I planned to take it easy…", cn:"朋友闲聊用副词 honestly / actually 开头即可，to be honest 太严肃"},
+        {bad:"Could you tell me a bit more about it?（朋友间）", good:"Where will you go? / What time do we start?", cn:"朋友闲聊直接用简单疑问句，正式句式留给商务场景"},
+        {bad:"I will probably feel fear.", good:"I felt so scared / I did not know what to do.", cn:"表达感受要直白生活化，越简单越真实"}
+      ]},
+    { type:"tips", title:"📌 诊断 & 课后作业",
+      items:[
+        {ic:"🩺", h:"Andy 自诊", p:"话题讲两三句就断；喜欢讲复杂内容，嘴跟不上脑子；纠结语法就卡顿"},
+        {ic:"🎯", h:"Mike 诊断", p:"语法整体没问题 ✅ 核心瓶颈是流利度——简单主谓宾说得太少，以后要刻意练简单句"},
+        {ic:"🔄", h:"思维转换", p:"无论中英文，换角度聊话题，有浅有深，不要困在自己的认知范围里"},
+        {ic:"🎧", h:"跟读作业", p:"用 YouTube 跟读插件，找医疗官方账号（如 Siemens）的产品视频模仿语速；明天发医疗跟读材料", note2:""},
+        {ic:"💡", h:"关键理念", p:"用英语去学其他东西，而不是学英语——让英语成为你生活的一部分"},
+        {ic:"📦", h:"下节课预告", p:"讲产品（产品介绍实战）"}
+      ]}
+  ]
+},
+{
+  id: 5,
+  date: "2026-11-08",
+  title: "即兴表达特训：让对话活起来（Impromptu Speaking Bootcamp）",
+  subtitle: "无稿表达 · 复杂事情简单说 · 停顿的艺术 · 影子跟读模仿",
+  sections: [
+    { type:"phrases", title:"🌅 热身 · 两周不见 + 第一次独立接待客户",
+      items:[
+        {en:"I was very busy this week. I need to handle so much work.", cn:"这周很忙，要处理太多工作。"},
+        {en:"I communicated with some foreign customers and introduced our products to them.", cn:"我和一些外国客户交流，向他们介绍了我们的产品。"},
+        {en:"I hosted some clients.", cn:"我接待了客户。", note:"⭐ Mike 大赞：big improvement！以后要独立搞定客户了"},
+        {en:"When hosting clients, it is important to listen carefully and in detail to their needs, questions and expectations.", cn:"接待客户时，仔细倾听他们的需求、问题和期望很重要。", note:"Andy 的真实收获"},
+        {en:"We need to confirm that our way of expressing is appropriate and correct.", cn:"我们要确认自己的表达方式是恰当、准确的。"}
+      ]},
+    { type:"essay", title:"🔄 延伸复习：客户不感兴趣怎么办（even if 实战）",
+      en:"I had a meeting last week. I was going to introduce the product to the customer. Even if the customer was not satisfied with the introduction of our product, I still sent a specific introduction letter and the brochure after the meeting.",
+      cn:"📖 Mike 的造句心法：先用简单句描述现象，再给 solution，别一上来就复杂句。被追问 What if your supervisor blames you?（领导责怪你怎么办）时，Andy 的应对：Firstly, I will discuss with my mentor. We need a multi-channel way to connect with our customers. Email is a good way to express our cooperation opportunities, even if they are not willing to take our call or accept our invitation to a video meeting."},
+    { type:"cards", title:"⭐ 本课主题：三大训练目标",
+      items:[
+        {h:"① Speak without preparation", p:"不准备也能说——关键词直接成段"},
+        {h:"② Keep the conversation alive", p:"让对话不死——更口语化、更有趣、有情绪"},
+        {h:"③ Complex → Simple", p:"把复杂事情简单化——这是 Andy 现在最需要的"},
+        {h:"⏱️ 规则", p:"1 分钟限时、保持流利；只允许 if / when / because / although 级别的从句"}
+      ]},
+    { type:"essay", title:"🎤 训练一：教 Mike 点咖啡（说本质，不讲步骤）",
+      en:"Mike, when you get to the cafe and want a cup of coffee to unwind or relieve your stress, greet the staff first and tell them what you want, like an americano or a latte. You can say no sugar or less sugar if you need, and remember to say for here or to go. If they ask anything else, just answer: that is all, thanks. It is simple.",
+      cn:"📖 Mike 点评：Andy 第一版把点咖啡讲成了说明书（付款码、小票全说了），听着发懵。点咖啡的本质就三句话：想喝什么（拿铁不苦，新手友好）→ 几分糖 → 堂食还是外带。教学/解释类表达抓本质，别堆细节"},
+    { type:"essay", title:"🎤 训练二：What do you think of overtime?（先抛观点，带情绪）",
+      en:"Actually, I am okay with overtime once in a while, especially for urgent work. But if it happens all the time, it really makes me annoyed and tired. Since I am in overseas sales, sometimes I have to stay up to deal with urgent emails or fit my clients time zones. I know it is part of the job, I get it, but I still hope I could have more time to rest. I really hope I can cut down on overtime.",
+      cn:"📖 Mike 心法：被问观点时，先直接抛关键词+情绪（Overtime is a stupid thing! / worthless!），停顿一下再展开——就像中文说「加班是狗屎，因为……」。信息别贪多，流利讲四五句就够"},
+    { type:"essay", title:"🎤 训练三：教 Mike 坐地铁去苏州火车站（⭐ 停顿的艺术）",
+      en:"It is super easy to get to Suzhou railway station by subway. Firstly, find the nearest subway station — you can check the map on your phone — and take line two or line four. Both go straight to the railway station. Just get on the train in the right direction. When you arrive, follow the station signs, walk straight out of the exit, and you are there. It is fast and you can not go wrong.",
+      cn:"📖 本段重点不是内容，是「停」：Andy 一开始不敢停、怕接不上 → Mike 要求直接停 5~10 秒，学会戛然而止。最终效果：有快有慢、有停顿——Mike 金句：这才是 professional 的流利度，不是一直巴拉巴拉快，也不是一直很慢"},
+    { type:"tips", title:"🎧 新环节：影子跟读 Shadowing（素材 Anton Kreil）",
+      items:[
+        {ic:"🎬", h:"素材", p:"Andy 自选：Anton Kreil（高盛前交易员，YouTube，英音）。Mike 认可：他也是边想边说，适合 Andy 模仿"},
+        {ic:"🔗", h:"连读弱化", p:"do you remember the other day 要一气呵成快速带过；the 等虚词弱化，不用每个词都读清楚"},
+        {ic:"⏸️", h:"停顿即意群", p:"You are talking about…（停）what young people do wrong.（停）What do you think they could do right? ——真实说话就是意群间完全停顿"},
+        {ic:"🧱", h:"按词组记", p:"人的即兴记忆就是一次四五个词；背得很流利的整段反而不是真实表达"},
+        {ic:"💬", h:"万能句", p:"It comes down to a number of things.（取决于很多因素）——被问观点时的万金油开场"},
+        {ic:"❤️", h:"核心", p:"模仿语气情感比读对更重要；一句一句听清、跟清，慢下来不是错"}
+      ]},
+    { type:"vocab", title:"📚 本课高频词",
+      items:[
+        {word:"exhausted", phon:"/ɪɡˈzɔːstɪd/", cn:"adj. 筋疲力尽的", note:"比 tired 更强"},
+        {word:"supervisor", phon:"/ˈsuːpəvaɪzə(r)/", cn:"n. 上司", note:"What if your supervisor blames you?"},
+        {word:"multi-channel", phon:"/ˌmʌlti ˈtʃænl/", cn:"adj. 多渠道的", note:"multi-channel way to connect with customers"},
+        {word:"brochure", phon:"/ˈbrəʊʃə(r)/", cn:"n. 宣传册", note:""},
+        {word:"once in a while", phon:"", cn:"偶尔", note:"口语；比 occasionally 更自然"},
+        {word:"wear me out", phon:"", cn:"使我精疲力尽", note:""},
+        {word:"stay up", phon:"", cn:"熬夜", note:"stay up to fit clients time zones"},
+        {word:"cut down on", phon:"", cn:"减少", note:"cut down on overtime"},
+        {word:"It comes down to…", phon:"", cn:"取决于…", note:"观点万能开场"},
+        {word:"view", phon:"/vjuː/", cn:"v. 看待", note:"the way people view money"}
+      ]},
+    { type:"fix", title:"🔧 本课纠正",
+      items:[
+        {bad:"occasionally（口语中）", good:"once in a while / sometimes", cn:"occasionally 偏书面，口语换简单副词"},
+        {bad:"What do young people do a wrong?", good:"What do young people do wrong?", cn:"⚠️ Andy 跟读时总乱加 a——模仿时先听清结构再开口"},
+        {bad:"I think overtime work is too terrible for me…（绕圈开头）", good:"Overtime is a stupid thing.（先抛观点）", cn:"表达观点：先给结论+情绪，停顿，再展开"},
+        {bad:"细节堆叠版点咖啡（付款码/小票）", good:"说本质：喝什么→几分糖→堂食外带", cn:"教学类表达抓核心，细节让对方来问"}
+      ]},
+    { type:"tips", title:"📌 课后作业",
+      items:[
+        {ic:"🎧", h:"影子跟读", p:"像课堂这样一句一句听清、跟清，模仿语气情感；用 Andy 在用的跟读插件（手机端也可以）"},
+        {ic:"📱", h:"学习方法升级", p:"用英语去学东西，而不是学英语——边享受视频边学，效率最高"},
+        {ic:"🔁", h:"下节课", p:"继续跟读训练 + 更多即兴话题"}
+      ]}
+  ]
+},
+{
+  id: 6,
+  date: "2026-11-22",
+  title: "面试英语实战：会议开场 + 工作经历 + 职业规划",
+  subtitle: "1分钟面试问答 · 关键词提炼法 · 会议澄清四件套",
+  sections: [
+    { type:"phrases", title:"🌅 热身 · 实习结束 + 职业转折期",
+      items:[
+        {en:"My internship is over, so I am on leave this week. I feel relaxed.", cn:"我的实习结束了，这周在休假，很放松。"},
+        {en:"I am in the stage of deciding my personal career development.", cn:"我正处于规划个人职业发展的阶段。"},
+        {en:"I have been looking for other better job opportunities.", cn:"我一直在寻找其他更好的工作机会。"},
+        {en:"This industry has the longest development cycle.", cn:"这个行业的产品研发周期最长。", note:"Mike 补充：从研发到卖大单要 2~3 年"},
+        {en:"This industry values your experience, knowledge base, and most importantly, your credibility.", cn:"这个行业看重经验、知识储备，最重要的是信誉。", note:"⭐ credibility 信誉，医疗器械行业关键词"}
+      ]},
+    { type:"essay", title:"🎤 会议开场破冰范文（业务当翻译的场景）",
+      en:"Hi everyone, thanks for joining today's meeting. Today we are going to talk about the medical consumable project. Our engineer is here with us, but he doesn't speak English, so I will help translate between you and our technical team. Feel free to share your questions or concerns about material packaging, validation or lead time. We'll go through them one by one. All right, let's get started.",
+      cn:"📖 Mike 要点：① 大声、有感染力，符合老外语调 ② 工程人员常不会英语，业务要当翻译并说精准 ③ go through = 逐个 check 确认；feel free to share… 欢迎提出…（包装材质/验证/交期）"},
+    { type:"phrases", title:"🧰 会议澄清四件套（翻译/总结必备）",
+      items:[
+        {en:"Let me clarify this…", cn:"让我来说明一下……", note:"工程师说了一堆中文，你向客户澄清"},
+        {en:"Just to be clear, we are only doing this…", cn:"简单说清楚，我们只负责……", note:"重新强调观点"},
+        {en:"The main point is…", cn:"重点是……", note:"最多一两句，别讲太长"},
+        {en:"One thing to note is that you should focus on the expiry date of our products.", cn:"有一点需要留意：请关注我们产品的有效期。", note:"⭐ 给自己留后路，话不要说太满"}
+      ]},
+    { type:"cards", title:"🎯 话题一方法论：工作经历怎么讲（面试必考）",
+      items:[
+        {h:"第 1 步 · 捋关键词", p:"公司城市（Suzhou）→ 具体做什么（学产品知识+找 UK 分销商）→ 和谁工作（Alan & Maggie）→ 两个感受形容词"},
+        {h:"第 2 步 · 副词开头", p:"Actually / Honestly / Well 自然开场，如：Honestly, my work experience…"},
+        {h:"第 3 步 · 总分总", p:"先给核心信息，细节展开，结尾必须重新点题"},
+        {h:"第 4 步 · 1 分钟砍细节", p:"细节砍到：两个人只讲一个（一句话带过）；围绕一个核心信息说，别什么都讲"},
+        {h:"🆘 卡壳救场词", p:"Anyway…（不管怎么说）——最好用的过渡词，忘词了用它接回去"},
+        {h:"⚠️ 常见错误", p:"讲两三分钟很详细，但面试官不知道你想表达什么——详细 ≠ 清晰"}
+      ]},
+    { type:"essay", title:"🎤 话题一范文：工作经历（1 分钟版）",
+      en:"I have got two main feelings about my previous internship. I felt a real sense of achievement, and it also left me curious about advanced manufacturing with AI. It was in Suzhou. Basically, I learned product knowledge and searched for potential cooperation opportunities in UK markets. I worked alongside my colleague Alan, who provided much support in my work. So I think this experience is precious and shapes my career plan.",
+      cn:"📖 结构：两个感受先行（achievement + curious）→ 地点+职责 → 一个人物细节 → 点题。注意：实习已结束，全篇用过去时（was/learned/searched/provided）"},
+    { type:"essay", title:"🎤 话题二范文：职业规划（1 分钟版）",
+      en:"Honestly, let me share my career plan. From 20 to 26, it is my trial and error period. I want to explore cutting-edge AI related industries and find a sector that truly interests me. Then from 26 to 35, I will settle down steadily, build up my capabilities and resources. I will keep up with fresh industry information and meanwhile follow a sensible financial plan. Finally, around 45, I hope to team up with other smart partners and launch my own business. So I think this timeline suits my pace and long-term goals.",
+      cn:"📖 Mike 的规划方法论：规划必须有「时间性」——20-26 试错期 → 26-35 稳步积累期 → 45 前后创业；拆到每段具体做什么，才不迷茫。计时 1 分钟讲完 ✅ 有点赶但清楚、有感染力"},
+    { type:"vocab", title:"📚 本课高频词",
+      items:[
+        {word:"credibility", phon:"/ˌkredəˈbɪləti/", cn:"n. 信誉，可信度", note:"医疗器械行业最看重"},
+        {word:"go through", phon:"", cn:"逐个过/确认", note:"We will go through them one by one."},
+        {word:"clarify", phon:"/ˈklærəfaɪ/", cn:"v. 澄清，说明", note:"Let me clarify this."},
+        {word:"validation", phon:"/ˌvælɪˈdeɪʃn/", cn:"n. 验证，确认", note:"会议高频词"},
+        {word:"expiry date", phon:"/ɪkˈspaɪəri deɪt/", cn:"n. 有效期", note:"One thing to note is…"},
+        {word:"transferable", phon:"/trænsˈfɜːrəbl/", cn:"adj. 可迁移的", note:"transferable skills 可迁移技能"},
+        {word:"trial and error", phon:"", cn:"试错", note:"trial and error period 试错期"},
+        {word:"settle down", phon:"", cn:"安定下来，稳扎稳打", note:""},
+        {word:"team up with", phon:"", cn:"与……组队", note:"team up with smart partners"},
+        {word:"get my foot in the door", phon:"", cn:"先入行，跨进门", note:"先入行再寻求 internal transfer 内部转岗"}
+      ]},
+    { type:"fix", title:"🔧 本课纠正：实习已结束 → 全篇过去时",
+      items:[
+        {bad:"So it is happy to cooperate with them.", good:"It was a pleasure to work with them.", cn:"时态错误 + 表达升级：a pleasure to work with"},
+        {bad:"…searching some potential opportunities（进行时）", good:"…searched for potential opportunities（过去时）", cn:"描述已结束的经历，动词统一用过去式"},
+        {bad:"He provide much support.", good:"He provided much support.", cn:"第三人称过去时：provide → provided"}
+      ]},
+    { type:"tips", title:"💼 求职实战情报（本课闲聊收获）",
+      items:[
+        {ic:"🏭", h:"目标行业", p:"半导体/先进制造/AI 相关；在申 CXMT 长鑫存储（合肥，存储芯片）、JH、珠三角芯片公司；深圳医疗电子也多（迈瑞、西门子、BD、GE）"},
+        {ic:"🎯", h:"入行策略", p:"半导体公司偏好理工科背景 → 策略：get my foot in the door 先入行（销售岗积累经验），再 internal transfer 转岗"},
+        {ic:"💡", h:"Mike 建议", p:"也可考虑医疗 AI 或现货型医疗产品（如电动轮椅整机，走 B 端/代理商模式，无需等长研发周期）"},
+        {ic:"💪", h:"金句", p:"Keep doing, keep going."},
+        {ic:"📅", h:"课程提醒", p:"还剩两节课，老师将按 Andy 的空闲时间排课"}
+      ]}
+  ]
+},
+{
+  id: 7,
+  date: "2026-11-29",
+  title: "深度对谈：求职复盘 + 职场生存法则（Free Talk）",
+  subtitle: "面试实战表达 · 书面语改口语 · 出海赛道情报 · 深圳生活成本",
+  sections: [
+    { type:"phrases", title:"🌅 热身 · 生病地道表达",
+      items:[
+        {en:"I am feeling a bit under the weather.", cn:"我有点不舒服/身体欠佳。", note:"⭐ 地道表达，比 I am sick 更委婉"},
+        {en:"I have the flu.", cn:"我得了流感。"},
+        {en:"I have to take some cold medicine.", cn:"我得吃点感冒药。"},
+        {en:"Vitamin C helps build resistance.", cn:"维生素 C 有助于增强抵抗力。"}
+      ]},
+    { type:"phrases", title:"💼 求职进展实战表达",
+      items:[
+        {en:"I sent out some job applications this week.", cn:"这周我投了一些简历。"},
+        {en:"They have demanding requirements for candidates, like 985 or 211 degrees, and related internship experience.", cn:"它们对候选人要求很高：985/211、相关实习经验。", note:"demanding requirements 高要求"},
+        {en:"I have to face the complex situation of the job market.", cn:"我必须面对复杂的就业形势。", note:"毕业生多 + 有经验的人也在找工作"},
+        {en:"It was a phone interview and it went really well.", cn:"那是电话面试，进行得非常顺利。"},
+        {en:"The HR feedback is that I am not the best candidate because they have a better choice.", cn:"HR 反馈说：有更合适的人选。", note:"面试没过的体面说法"},
+        {en:"I am not local, and this job is based in Guangzhou.", cn:"我不是本地人，这个岗位 base 在广州。"}
+      ]},
+    { type:"essay", title:"✏️ 核心训练：把书面中文直译改成口语",
+      en:"You have to have something good for them, so that they will respect you.",
+      cn:"📖 Andy 原句（太书面）：Only my own value can earn others acceptance and recognition.（自身价值才能换来他人的尊重和认可）——老外听得懂，但「不接地气」。Mike 改写：You have to have something good for them, so that they will respect you. 中文先说人话，英文才能说人话"},
+    { type:"cards", title:"🏆 职场立足三点式（如何在团队中获得尊重）",
+      items:[
+        {h:"第 1 点 · 做好本职工作", p:"First, I have to finish my own job. —— 做不好本职工作，别人怎么 trust you？"},
+        {h:"第 2 点 · 主动请教", p:"Second, ask seniors how to do better next time. —— 只做完自己的事是不够的"},
+        {h:"第 3 点 · 跨部门协作", p:"Final, communicate across departments to lead valuable projects. —— 让别人听你的是高阶能力"},
+        {h:"🎯 高调做事，低调做人", p:"三个应届生里要做 top one：看看别人在做什么，然后做得比他们好"},
+        {h:"🔥 年轻就是唯一的优势", p:"Mike 前老板金句：做错事人家会原谅你年轻；什么都怕，就只是个 ordinary young man"},
+        {h:"🏫 社会不是学校", p:"Nobody has a duty to teach you. 边做边学（learn while doing），不是每个公司都有培训体系"}
+      ]},
+    { type:"dialogue", title:"🗣️ 双向对谈精选：深圳生活成本 & 外贸前景",
+      lines:[
+        {who:"Andy", en:"What is the cost of living in Shenzhen?", cn:"问：深圳生活成本"},
+        {who:"Mike", en:"My rent is 1,500 per month, plus water and electricity about 1,700. My company provides lunch and dinner, but the base salary is lower than average.", cn:"宝安房租 1500；公司包午晚餐但底薪低"},
+        {who:"Mike", en:"If you live in Nanshan or Futian, you need a 9,000 plus base salary. Office buildings usually do not provide meals.", cn:"南山福田贵得多：底薪要 9000+，写字楼不包吃"},
+        {who:"Andy", en:"What do you think of foreign trade? What is the prospect in the future?", cn:"问：外贸前景"},
+        {who:"Mike", en:"It will get harder and harder. But it will definitely not be eliminated, because we need to sell things.", cn:"会越来越难，但不会消亡"},
+        {who:"Andy", en:"I have noticed many countries are raising trade barriers, and China has strong production capacity that has drawn caution from many nations.", cn:"Andy 的观点：贸易壁垒 + 产能过剩引发警惕"},
+        {who:"Mike", en:"Why not follow the overseas expansion track? If you are okay with working abroad, go for it. You will build experience and people will trust you more next time.", cn:"Mike 建议：出海赛道，外派攒阅历"}
+      ]},
+    { type:"cards", title:"🌏 出海赛道（Going Global）关键词",
+      items:[
+        {h:"品牌出海", p:"不只是 OEM / ODM 代工，现在强调 brand globalization 品牌全球化"},
+        {h:"本地化经营", p:"海外建 branch 分支，雇佣当地 talent 人才，local management 管理本地化"},
+        {h:"外派机会", p:"expat / working abroad —— 海外工作经历 = 下一份工作的信任背书"},
+        {h:"💡 Mike 的路线", p:"中山（家乡）→ 深圳 → 香港 → 澳洲/日本/韩国/加拿大"}
+      ]},
+    { type:"vocab", title:"📚 本课高频词",
+      items:[
+        {word:"under the weather", phon:"", cn:"身体不适", note:"地道委婉说法"},
+        {word:"demanding", phon:"/dɪˈmɑːndɪŋ/", cn:"adj. 要求高的", note:"demanding requirements"},
+        {word:"feedback", phon:"/ˈfiːdbæk/", cn:"n. 反馈", note:"HR feedback"},
+        {word:"eliminate", phon:"/ɪˈlɪmɪneɪt/", cn:"v. 淘汰", note:"won't be eliminated 不会被淘汰"},
+        {word:"trade barriers", phon:"", cn:"贸易壁垒", note:""},
+        {word:"overcapacity", phon:"/ˌəʊvəkəˈpæsəti/", cn:"n. 产能过剩", note:""},
+        {word:"local management", phon:"", cn:"本地化经营", note:"管理本地化"},
+        {word:"expat", phon:"/ˌeksˈpæt/", cn:"n. 外派人员", note:""},
+        {word:"utilize", phon:"/ˈjuːtəlaɪz/", cn:"v. 利用", note:"Mike 的最大优点：善用资源"},
+        {word:"IELTS", phon:"/ˈaɪelts/", cn:"雅思", note:"Andy 在家计划：冲雅思 + 学 AI coding"}
+      ]},
+    { type:"fix", title:"🔧 本课纠正：书面 → 口语",
+      items:[
+        {bad:"Only my own value can earn others acceptance and recognition.", good:"You have to have something good for them, so that they will respect you.", cn:"中文直译太书面，改成简单句+从句"},
+        {bad:"coastal city（想表达珠三角）", good:"first-tier cities / big cities", note2:"", cn:"珠三角没有官方英文，直接说一线城市"},
+        {bad:"long development cycle（复述行业问题时绕圈）", good:"先中文说人话，再用 2-3 句简单英语讲清楚", cn:"表达前先在脑子里过一遍中文人话版本"}
+      ]},
+    { type:"tips", title:"📌 Mike 给 Andy 的求职行动清单",
+      items:[
+        {ic:"📱", h:"拍英语视频", p:"社媒发自我介绍+英语表达视频，坚持发（免费且练口语），老板可能主动来找你"},
+        {ic:"🗣️", h:"去英语角", p:"面对面聊天进步最快，还能认识新朋友、获得工作机会"},
+        {ic:"🏙️", h:"优先考虑一线城市", p:"深圳：勾心斗角少，干活赚钱；城中村/近地铁可控制成本"},
+        {ic:"⏰", h:"时间是你最大的资本", p:"毕业后独处时间多，用好它：IELTS + AI coding 双线推进"},
+        {ic:"💪", h:"金句", p:"Build on your strengths, not fixing weaknesses. 把长板做到最强，没人关心你的短板"}
+      ]}
+  ]
+}
+
+]
+LESSONS.push({
+  id: 8,
+  date: "2026-12-13",
+  title: "雅思口语首秀：Part 1 全真模拟",
+  subtitle: "答题规矩 · 副词开头 · Part 2 备战",
+  sections: [
+    { type:"phrases", title:"🎯 本课核心规矩", items:[
+      {en:"Don't repeat the question — answer it directly.", cn:"不要重述题目，第一句直接给观点。"},
+      {en:"Absolutely. / Definitely. / Actually… / Honestly… / Especially…", cn:"副词开头给观点加情绪（Part 1 必备）。"},
+      {en:"Keep Part 1 short: two or three sentences is enough.", cn:"Part 1 答两三句就够，想讲快先做减法。"},
+      {en:"Part 2 is my weak point — I need to practice long turns.", cn:"Part 2 长段输出是当前最弱项。"}
+    ]},
+    { type:"phrases", title:"🗣️ Part 1 模拟·参考答句", items:[
+      {en:"I just finished university and I'm currently looking for a job.", cn:"刚毕业正在求职（比 I'm a graduates 地道）。"},
+      {en:"My hometown is Anqing, which is located in Anhui province.", cn:"家乡安庆，位于安徽。"},
+      {en:"I'm a crazy fan of history — I'm fond of reading history books.", cn:"历史狂热粉：crazy fan / fond of。"},
+      {en:"I prefer quality over quantity — I have a few close friends.", cn:"重质不重量。"},
+      {en:"History teaches us lessons from the past.", cn:"历史教会我们过去的教训。"}
+    ]},
+    { type:"fix", title:"🔧 本课纠正", items:[
+      {bad:"history building", good:"historical buildings", cn:"历史建筑"},
+      {bad:"Every coin has two sides.", good:"It has its pros and cons.", cn:"有利有弊的地道说法"},
+      {bad:"I'm a graduates.", good:"I'm a graduate. / I just finished university.", cn:"毕业生"}
+    ]},
+    { type:"vocab", title:"📚 本课新词", items:[
+      {word:"land a job", phon:"/lænd ə dʒɒb/", cn:"phr. 成功谋得工作", note:"If I land a great job, I might give up the exam prep."},
+      {word:"quality over quantity", phon:"", cn:"phr. 重质不重量", note:""},
+      {word:"personality", phon:"/ˌpɜːsəˈnæləti/", cn:"n. 性格", note:"I like people with an outgoing personality."},
+      {word:"critical thinking", phon:"", cn:"n. 批判性思维", note:""},
+      {word:"provincial civil service exam", phon:"", cn:"n. 省考（公务员考试）", note:""}
+    ]},
+    { type:"tips", title:"📌 老师布置", items:[
+      {ic:"📖", h:"100 句作业", p:"熟读老师发的 100 句，下节课直接套用开口"},
+      {ic:"⏱️", h:"语速策略", p:"重点先说，及格线先保住，剩下 20-30 秒自由发挥"},
+      {ic:"🎤", h:"Part 2 预告", p:"下节课教 Part 2 卡片法：1 分钟备稿 + 2 分钟长输出"}
+    ]}
+  ]
+});
+const esc=s=>String(s??"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+function speak(t){if(!("speechSynthesis"in window))return;speechSynthesis.cancel();let u=new SpeechSynthesisUtterance(t);u.lang="en-US";u.rate=.9;speechSynthesis.speak(u)}
+const spk=t=>' <button class="spk" onclick="event.stopPropagation();speak('+JSON.stringify(t).replace(/"/g,"&quot;")+')">🔊</button>';
+
+const speaking = [
+ ["What have you been busy with this week?","先说一件忙的事，再补一句结果。","Actually, I’ve been busy with a project this week, but I managed to finish it on time."],
+ ["What do you usually do at weekends?","说清做什么，再挑一个具体细节。","I usually go for a walk at weekends. If the weather is nice, I go to the park near my home."],
+ ["How would you check whether breakfast is included at a hotel?","把我当作酒店前台，直接开口问。","Hi, I have a reservation for two nights. Is breakfast included?"],
+ ["How would you ask a colleague for help with a task?","先说卡在哪里，再提出一个具体请求。","I’m having trouble with this report. Could you take a quick look at the last section?"],
+ ["What do you do to unwind after a long day?","先回答，再加一个细节。","I usually go for a short walk to unwind. It helps me stop thinking about work."],
+ ["Tell me about a project you worked on during an internship.","先讲你做了什么，再讲结果。","During my internship, I helped prepare a report for our team. Seeing them use it gave me a sense of achievement."],
+ ["What did you learn from your last job interview?","给一个实际发现，再说下次怎么做。","I realised I needed a clearer example of my work. Next time, I’ll explain one project and what I contributed."],
+ ["Do you prefer having a few close friends or a large circle of friends?","按 Part 1 作答：一句说偏好，一句给理由。","I prefer having a few close friends. For me, it’s quality over quantity because I can talk more openly with them."]
+];
+function buildQuiz(l){
+ const [en,cn,a]=speaking[l.id-1];
+ const q=[{t:"口语问答",q:en,hint:cn,a}];
+ const phrases=l.sections.filter(s=>s.type==="phrases" && !s.title.includes("核心规矩")).flatMap(s=>s.items);
+ const fixes=l.sections.filter(s=>s.type==="fix").flatMap(s=>s.items);
+ for(const x of phrases.filter(x=>x.en&&x.cn).slice(0,3))q.push({t:"中译英",q:x.cn,a:x.en,hint:x.note});
+ for(const x of fixes.filter(x=>x.bad&&x.good).slice(0,2))q.push({t:"口头改错",q:x.bad,a:x.good,hint:x.cn});
+ if(l.id===8)q.splice(1,0,{t:"雅思 Part 1",q:"Are you working or studying at the moment?",hint:"说真实近况，再补一个细节。",a:"I just finished university, and I’m currently looking for a job."});
+ return q;
+}
+const R={
+ cards:s=>'<div class="sec"><h3>'+s.title+'</h3><ul>'+s.items.map(i=>'<li><b>'+esc(i.h)+'</b> — '+esc(i.p)+'</li>').join('')+'</ul></div>',
+ vocab:s=>'<div class="sec"><h3>'+s.title+'</h3>'+s.items.map(i=>'<div class="vrow"><b>'+esc(i.word)+'</b><span class="muted small">'+esc(i.phon||'')+'</span><span>'+esc(i.cn)+'</span>'+(i.note?'<span class="note">'+esc(i.note)+'</span>':'')+spk(i.word)+'</div>').join('')+'</div>',
+ phrases:s=>'<div class="sec"><h3>'+s.title+'</h3><ul>'+s.items.map(i=>'<li><span class="en">'+esc(i.en)+'</span>'+spk(i.en)+'<br><span class="muted">'+esc(i.cn)+'</span>'+(i.note?'<br><span class="note">💡 '+esc(i.note)+'</span>':'')+'</li>').join('')+'</ul></div>',
+ fix:s=>'<div class="sec"><h3>'+s.title+'</h3>'+s.items.map(i=>'<div class="fix"><span class="bad">'+esc(i.bad)+'</span>→<span class="good">'+esc(i.good)+'</span><span class="muted small">'+esc(i.cn||'')+'</span></div>').join('')+'</div>',
+ essay:s=>'<div class="sec"><h3>'+esc(s.title)+'</h3><div class="essay"><div>'+s.en+spk(s.en.replace(/<[^>]+>/g,""))+'</div><div class="cn">'+esc(s.cn)+'</div></div></div>',
+ tips:s=>'<div class="sec"><h3>'+s.title+'</h3><ul>'+s.items.map(i=>'<li>'+i.ic+' <b>'+esc(i.h)+'</b>：'+esc(i.p)+'</li>').join('')+'</ul></div>',
+ dialogue:s=>'<div class="sec"><h3>'+esc(s.title)+'</h3>'+s.lines.map(l=>'<div class="dlg"><b>'+esc(l.who)+'</b>'+esc(l.en)+(l.cn?' <span class="muted small">'+esc(l.cn)+'</span>':'')+spk(l.en)+'</div>').join('')+'</div>'
+};
+
+const banks=LESSONS.map(buildQuiz);
+let marks={};
+try { marks=JSON.parse(localStorage.getItem("andy-notes-review-v1")||"{}") || {}; } catch {}
+let selected=LESSONS.length-1, index=0, queue=[], revealed=false, wrongOnly=false;
+const app=document.getElementById("app");
+const key=i=>LESSONS[selected].id+":"+i;
+const totals=()=>Object.values(marks).filter(x=>x==="right"||x==="wrong").length;
+function progress(){
+ document.getElementById("cnt").textContent=LESSONS.length+" 课 · "+totals()+" 题已自评";
+ document.querySelectorAll("[data-progress]").forEach(el=>{
+  const i=Number(el.dataset.progress);
+  el.textContent=banks[i].filter((_,j)=>marks[LESSONS[i].id+":"+j]==="right").length+" / "+banks[i].length+" 已掌握";
+ });
+}
+function reset(wrong=false){
+ wrongOnly=wrong; index=0; revealed=false;
+ queue=banks[selected].map((_,i)=>i).filter(i=>!wrong||marks[key(i)]==="wrong");
+ drawQuiz();
+}
+function drawQuiz(){
+ const deck=document.getElementById("deck"), i=queue[index], q=banks[selected][i];
+ deck.innerHTML='<div class="reviewtop"><strong>本课复习</strong><button data-act="all" aria-pressed="'+!wrongOnly+'">全部题目</button><button data-act="wrong" aria-pressed="'+wrongOnly+'">错题重练</button></div>'+
+ (!q?'<p role="status">'+(queue.length?'本轮完成。可以重练错题或回看笔记。':'本课暂无错题。')+'</p>':
+ '<p class="muted small">'+esc(q.t)+' · '+(index+1)+' / '+queue.length+'</p><h3>'+esc(q.q)+'</h3>'+
+ (revealed?'<div class="answer"><strong>参考答案</strong><p>'+esc(q.a)+spk(q.a)+'</p>'+(q.hint?'<small>'+esc(q.hint)+'</small>':'')+'</div><div class="review-actions"><button data-act="right">答对了</button><button data-act="miss">再练一次</button></div>':
+ '<p class="muted">先用英语开口回答。</p><button class="primary" data-act="reveal">查看参考答案</button>'));
+}
+function render(){
+ const l=LESSONS[selected];
+ app.innerHTML='<div class="lesson-layout"><nav aria-label="课程列表" class="lesson-list">'+LESSONS.map((x,i)=>
+ '<button data-lesson="'+i+'" aria-current="'+(i===selected?'true':'false')+'"><span>'+String(x.id).padStart(2,"0")+' · '+esc(x.date)+'</span><strong>'+esc(x.title)+'</strong><small data-progress="'+i+'"></small></button>').join('')+
+ '</nav><article class="lesson-panel"><div class="lesson-heading"><p class="muted">第 '+l.id+' 课 · '+esc(l.date)+'</p><h2>'+esc(l.title)+'</h2><p>'+esc(l.subtitle)+'</p></div><section id="deck" class="deck" aria-label="本课复习"></section>'+
+ '<details class="notes" open><summary>详细课堂笔记</summary><div class="body">'+l.sections.map(s=>(R[s.type]||R.cards)(s)).join('')+'</div></details></article></div>';
+ reset();progress();
+}
+app.addEventListener("click",event=>{
+ const b=event.target.closest("button");
+ if(!b)return;
+ if(b.dataset.lesson!==undefined){selected=Number(b.dataset.lesson);render();app.querySelector('[aria-current="true"]').focus();return;}
+ const act=b.dataset.act;
+ if(act==="all"||act==="wrong"){reset(act==="wrong");}
+ else if(act==="reveal"){revealed=true;drawQuiz();}
+ else if((act==="right"||act==="miss")&&revealed){
+  marks[key(queue[index])]=act==="right"?"right":"wrong";
+  try{localStorage.setItem("andy-notes-review-v1",JSON.stringify(marks));}catch{}
+  index++;revealed=false;drawQuiz();progress();
+ }else{return;}
+ document.querySelector("#deck .review-actions button, #deck .primary, #deck [aria-pressed=true]")?.focus();
+});
+render();
+</script>
+</body>
+</html>
