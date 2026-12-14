@@ -76,8 +76,11 @@ nav a.active{background:#e9e0fb;color:#6147aa}
 .qcard{background:linear-gradient(135deg,#f4efff,#fdf7ff);border:1px solid #fff;border-radius:22px;padding:24px;text-align:center}
 .qcard .qen{font-size:19px;font-weight:700;margin:10px 0}
 footer{font-size:13px;color:var(--muted);padding-top:16px}
+.ls{margin:4px 0;padding-left:20px}
+.ls li{margin:4px 0;font-size:14px;line-height:1.6}
 @media(max-width:600px){main{padding:20px 16px 120px}.card{padding:20px 17px}.wf{min-height:250px}.ww{font-size:26px}nav a{padding:10px 18px}}
 </style>
+<base target="_blank">
 <base target="_blank">
 </head>
 <body>
@@ -87,7 +90,7 @@ footer{font-size:13px;color:var(--muted);padding-top:16px}
 </header>
 <main id="app"></main>
 <nav aria-label="主导航">
-  <a href="#/" data-nav="home">首页</a>
+  <a href="#/" data-nav="home">笔记</a>
   <a href="#/words" data-nav="words">记单词</a>
   <a href="#/train" data-nav="train">训练</a>
 </nav>
@@ -194,7 +197,19 @@ const WORDS=[
 {w:"salary",p:"/ˈsæləri/",m:"n. 薪水",col:"a high / low salary",e:"He gets a high salary in the tech industry.",c:"他在科技行业薪水很高。"},
 {w:"interview",p:"/ˈɪntəvjuː/",m:"n./v. 面试；采访",col:"a job interview",e:"I have a job interview tomorrow.",c:"我明天有个工作面试。"},
 {w:"qualification",p:"/ˌkwɒlɪfɪˈkeɪʃn/",m:"n. 资格；学历",col:"academic qualifications",e:"Good qualifications open many doors.",c:"好的学历能打开许多大门。"},
-{w:"employer",p:"/ɪmˈplɔɪə/",m:"n. 雇主；用人单位",col:"a potential employer",e:"Send your resume to potential employers.",c:"把简历发给潜在雇主。"}
+{w:"employer",p:"/ɪmˈplɔɪə/",m:"n. 雇主；用人单位",col:"a potential employer",e:"Send your resume to potential employers.",c:"把简历发给潜在雇主。"},
+{w:"cyberbullying",p:"/ˈsaɪbəˌbʊliɪŋ/",m:"n. 网络欺凌",col:"face cyberbullying online",e:"Teenagers may face cyberbullying on social media.",c:"青少年可能在社交媒体上遭遇网络欺凌。"},
+{w:"distraction",p:"/dɪˈstrækʃn/",m:"n. 干扰；分心的事",col:"a major distraction from study",e:"Phones are a major distraction from study.",c:"手机是学习的一大干扰。"},
+{w:"enforce",p:"/ɪnˈfɔːs/",m:"v. 执行；强制实施",col:"enforce a rule / a law",e:"A total ban is difficult to enforce.",c:"全面禁令很难执行。"},
+{w:"unregulated",p:"/ʌnˈreɡjəleɪtɪd/",m:"adj. 不受监管的",col:"unregulated platforms",e:"A ban may push teens towards unregulated platforms.",c:"禁令可能把青少年推向不受监管的平台。"},
+{w:"integrity",p:"/ɪnˈteɡrəti/",m:"n. 诚信；正直",col:"show integrity",e:"Being open about AI use shows integrity.",c:"坦诚使用 AI 体现了诚信。"},
+{w:"land a job",p:"/lænd ə dʒɒb/",m:"phr. 成功谋得一份工作",col:"land a great job",e:"If I land a great job, I might give up the exam prep.",c:"如果找到好工作，我可能会放弃备考。"},
+{w:"personality",p:"/ˌpɜːsəˈnæləti/",m:"n. 性格；个性",col:"an outgoing personality",e:"I like people with an outgoing personality.",c:"我喜欢性格外向的人。"},
+{w:"quality over quantity",p:"/ˈkwɒləti ˈəʊvə ˈkwɒntəti/",m:"phr. 重质不重量",col:"prefer quality over quantity",e:"I have a few close friends — quality over quantity.",c:"我有几个密友——重质不重量。"},
+{w:"civil service exam",p:"/ˈsɪvl ˈsɜːvɪs ɪɡˈzæm/",m:"n. 公务员考试（省考）",col:"the provincial civil service exam",e:"He is preparing for the provincial civil service exam.",c:"他在准备省考。"},
+{w:"historical",p:"/hɪˈstɒrɪkl/",m:"adj. 历史的（≠history building❌）",col:"historical buildings",e:"My hometown is famous for its historical buildings.",c:"我的家乡以历史建筑闻名。"},
+{w:"pros and cons",p:"/prəʊz ənd kɒnz/",m:"n. 利弊",col:"weigh the pros and cons",e:"Every policy has its pros and cons.",c:"每项政策都有利弊。"},
+{w:"critical thinking",p:"/ˈkrɪtɪkl ˈθɪŋkɪŋ/",m:"n. 批判性思维",col:"develop critical thinking",e:"Explaining your ideas clearly shows critical thinking.",c:"能清楚表达想法体现批判性思维。"}
 ];
 /* ═══ 课程档案（供 AI 读取）+ 每日金句 ═══ */
 const KB = [
@@ -205,8 +220,9 @@ const KB = [
 "第5课 即兴表达特训 (11/8)：教我做某事的表达法（说本质不讲步骤）、状语从句 if/when/even if/because",
 "第6课 面试英语 (11/22)：会议开场破冰、澄清四件套(Let me clarify/Just to be clear/The main point is/One thing to note)、工作经历与职业规划1分钟演讲、过去时一致",
 "第7课 深度对谈 (11/29)：求职复盘、书面语改口语（You have to have something good for them…）、职场立足三点式、出海赛道",
-"Andy 个人易错清单：hope sb to do❌(want sb to do)；praise≠pressed；chicken不可数；an easy；Is breakfast included；would like to have；occasionally→once in a while；别乱加a；中文先想人话再翻译；讲过去经历用过去时",
-"Andy 现状：24岁，已离开医疗行业，正在求职（目标：半导体/AI/出海方向），英语中级，语法过关、流利度待提升"
+"第8课 雅思口语首秀 (12/13)：Part 1 全真模拟（名字/毕业求职/家乡安庆安徽/历史/交友）；核心反馈：不重述题目、直接给观点、用副词开头(absolutely/definitely/actually/honestly/especially)、Part 1 答两三句即可、Part 2 长段输出是最弱项；他已考过3次雅思(5.5/5.5/6)，2027年2月再考；作业：熟读老师发的100句并在开口时套用",
+"Andy 个人易错清单：hope sb to do❌(want sb to do)；praise≠pressed；chicken不可数；an easy；Is breakfast included；would like to have；occasionally→once in a while；别乱加a；中文先想人话再翻译；讲过去经历用过去时；history building❌→historical building；every coin has two sides❌→it has its pros and cons；回答时重述题目❌→直接给观点",
+"Andy 现状：24岁，已离开医疗行业，求职中同时双线备考：雅思（2027年2月考试，历史成绩5.5/5.5/6，目标6+）和省考（2027年3月）；口语 Part 1 日常问答已过关，瓶颈=语速偏慢+Part 2 长段输出",
 ];
 const QUOTES=[
 {en:"Every word you learn is a door you can open.",cn:"你学的每个单词，都是一扇你可以打开的门。"},
@@ -233,20 +249,50 @@ function shell(h){$("app").innerHTML=h;let h2=location.hash;let n=h2.includes("w
 function learned(){return Object.keys(mem.cards).length}
 function mastered(){return Object.values(mem.cards).filter(r=>r.level>=3).length}
 function days(){return Object.keys(mem.days).length}
+const LESSONS=[
+{id:1,date:"2026-09-13",title:"疑问句与朗读",sum:"5W1H 疑问句公式 · and-but-so · 冷呼叫开场",
+points:["疑问句 = 疑问词 + 助动词 + 主语 + 动词原形（What did you do?）","and 并列 → but 转折 → so 因果，末尾抛疑问句","冷呼叫：I'm calling to look for your person-in-charge for medical-device imports.","朗读按意群停顿，3-5 个词一块，逗号句号必停"],
+mistakes:["praise /preɪz/ 夸奖（不是 pressed）","hope sb to do → want sb to do"]},
+{id:2,date:"2026-09-19",title:"四句话框架",sum:"感受先行 → 数字清单 → 挑一件说原因 → 收尾",
+points:["开口先讲感受再讲事（You know, today was so busy…）","说清做了几件事：I did three big things today…","browse = 浏览 / scroll = 刷手机","四大场景：今天做了什么 / 吃了什么 / 爱好 / 城市生活"],
+mistakes:["chickens → chicken（鸡肉不可数）","a easy → an easy"]},
+{id:3,date:"2026-10-11",title:"场景实战：咖啡厅与酒店",sum:"点单 · 入住 · 会议澄清四件套",
+points:["Can I have a menu? 比 I want 更地道","a large latte with half sugar（50% sugar）","Is breakfast included?（被动语态）","会议澄清：Let me clarify… / Just to be clear… / The main point is… / One thing to note is…"],
+mistakes:["Is breakfast include → included","would like have → would like to have"]},
+{id:4,date:"2026-10-25",title:"即兴表达特训",sum:"无稿也能说 · 说本质不讲步骤 · 停顿的艺术",
+points:["教我做某事=抓本质：喝什么 → 几分糖 → 堂食外带","45 秒只用简单句讲清一件复杂事","情绪反应：Really? / Sounds great! —— 先回应，再问下一个问题","停顿 5 秒不丢人：有快有慢才是 professional"],
+mistakes:["occasionally → once in a while（口语）"]},
+{id:5,date:"2026-11-08",title:"关键词即兴演讲",sum:"抽 3 词讲 1 分钟 · 故事五步法 · 影子跟读",
+points:["关键词 + 加料（什么时候/和谁/为什么/感受）","things didn't go as planned：什么事→发生→结果→怎么解决→学到什么","影子跟读模仿语气情感（素材：Anton Kreil）","被问观点万能开场：It comes down to a number of things…"],
+mistakes:["乱加 a：What do young people do wrong（无 a）"]},
+{id:6,date:"2026-11-22",title:"面试英语",sum:"会议开场 · 工作经历 · 职业规划（1 分钟版）",
+points:["会议破冰：Hi everyone, thanks for joining today's meeting…","工作经历 = 关键词提炼法：城市 → 做什么 → 和谁共事 → 两个感受","职业规划 = 时间段拆分：20-26 试错 → 26-35 积累 → 远期目标","讲已结束的经历：全篇过去时（was / learned / provided）"],
+mistakes:["He provide → provided（第三人称过去时）"]},
+{id:7,date:"2026-11-29",title:"深度对谈",sum:"书面改口语 · 职场三点式 · 出海赛道",
+points:["中文先说人话，再翻成简单句：You have to have something good for them, so that they will respect you.","职场立足三点：做好本职 → 主动请教 → 跨部门协作","外贸前景：will get harder, but won't be eliminated","出海赛道：品牌出海 / local management / trade barriers / overcapacity"],
+mistakes:["中文书面直译 → 简单句 + 从句","珠三角 → first-tier cities"]},
+{id:8,date:"2026-12-13",title:"雅思口语首秀",sum:"Part 1 全真模拟 · 答题规矩 · Part 2 备战",
+points:["不重述题目，第一句直接给观点","副词开头更有情绪：absolutely / definitely / actually / honestly / especially","Part 1 答两三句就够，别贪多——想讲快就要做减法","Part 1 练即兴反应，Part 2 练结构（长段输出 = 当前最弱项）","省考 = the provincial civil service exam"],
+mistakes:["history building → historical buildings","every coin has two sides → it has its pros and cons"]}
+];
+function lessonCard(l){
+ return '<details class="card" style="padding:0;overflow:hidden"><summary style="padding:20px 24px;cursor:pointer;list-style:none;display:flex;gap:14px;align-items:center">'
+ +'<span class="tag">'+String(l.id).padStart(2,"0")+'</span>'
+ +'<span style="flex:1"><b style="font-size:17px">'+esc(l.title)+'</b><br><span class="small muted">'+l.date+' · '+esc(l.sum)+'</span></span>'
+ +'<span class="muted">▸</span></summary>'
+ +'<div style="padding:4px 24px 20px;border-top:1px solid var(--line)">'
+ +'<p class="small" style="margin:12px 0 4px"><b>📌 本课重点</b></p><ul class="ls">'+l.points.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul>'
+ +'<p class="small" style="margin:12px 0 4px"><b>⚠️ 易错点</b></p><ul class="ls" style="color:var(--red)">'+l.mistakes.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul>'
+ +'</div></details>';
+}
+
 function home(){
- let q=Math.floor(Date.now()/86400000)%QUOTES.length,qt=QUOTES[q];
- shell('<section style="padding:6px 0 4px"><span class="tag">每天 10 分钟，就赢了昨天的自己</span>'
- +'<h1>英语这件事，<br>你已经在路上了。</h1>'
- +'<p class="muted">它给你更多选择、更大的世界，和一座越走越宽的桥。<br>下面的数字，是你一路走来的证据。</p></section>'
+ shell('<section style="padding:6px 0 4px"><span class="tag">COURSE NOTES · 课堂笔记</span>'
+ +'<h1>'+LESSONS.length+' 节课，<br>全部在这了。</h1>'
+ +'<p class="muted">每节课的重点和易错点。点开卡片就能复习。</p></section>'
  +'<div class="stats"><div><strong>'+WORDS.length+'</strong><span class="small muted">词库总量</span></div><div><strong style="color:#8062d9">'+learned()+'</strong><span class="small muted">已学过</span></div><div><strong style="color:#318162">'+mastered()+'</strong><span class="small muted">已掌握</span></div><div><strong>'+days()+'</strong><span class="small muted">坚持天数</span></div></div>'
- +'<div class="card"><h2>🚪 英语能给你什么</h2>'
- +'<p class="small">🗝️ <b>更多的门</b> —— 同样的能力，多一种语言，就多一个房间有你的钥匙。招聘信息、外企面试、出海岗位，对你不再设限。</p>'
- +'<p class="small">🌍 <b>更大的世界</b> —— 行业资讯、第一手知识、不用等翻译的 YouTube。别人看二手信息，你看原文。</p>'
- +'<p class="small">🧠 <b>第二个大脑</b> —— 中英切换训练的是思维本身：表达更清楚，反应更快，面试时更从容。</p>'
- +'<p class="small">📈 <b>看得见的证据</b> —— 你背过的每个词都记在这台设备里。它们不会骗你：你是那种能坚持的人。</p></div>'
- +'<div class="qcard"><span class="tag">每日一句</span><div class="qen">'+esc(qt.en)+spkBtn(qt.en,"en-US")+'</div><p class="muted">'+esc(qt.cn)+'</p></div>'
- +'<div class="actions"><a class="button primary" href="#/words">去记单词 →</a><a class="button" href="#/train">开始训练 →</a></div>'
- +'<footer>说得好不好不重要，今天开口了，就算数。</footer>');
+ +LESSONS.map(lessonCard).join('')
+ +'<div class="actions"><a class="button primary" href="#/words">去记单词 →</a><a class="button" href="#/train">开始训练 →</a></div>');
 }
 
 /* ═══ 记单词：听中文 → 3秒回忆 → 自判对错 ═══ */
@@ -287,7 +333,7 @@ const AIQ=[
 ];
 let __mode="train",__msgs=[],__busy=false,__topicN=0;
 function aiSystem(){
- const prof="Andy：24岁，中国男生，已离开医疗行业，正在求职（目标半导体/AI/出海方向）。英语中级：语法扎实，流利度和自然度不足，容易把中文书面直译成英语。人很勤奋但需要人推一把。\n【完整学习档案】\n"+KB.join("\n")+"\n【当前词汇进度】词库共100词，已学"+learned()+"，已掌握"+mastered()+"。";
+ const prof="Andy：24岁，中国男生，已离开医疗行业，正在求职（目标半导体/AI/出海方向）。英语中级：语法扎实，流利度和自然度不足，容易把中文书面直译成英语。人很勤奋但需要人推一把。\n【完整学习档案】\n"+KB.join("\n")+"\n【当前词汇进度】词库共"+WORDS.length+"词，已学"+learned()+"，已掌握"+mastered()+"。";
  if(__mode==="train")return "你是 Andy 的 AI 英语口语教练，沿用 Mike 老师的教法。背景："+prof+"\n规则：\n1) 当用户发送「开始训练」，你要生成一个全新的 1 分钟演讲话题（求职面试、日常生活、观点表达三类轮换），并给出：① 话题 ② 3 条提示（关键词、可用句型、示范开头）③ 一段 20-30 词的英文示范。话题编号从 #"+(__topicN+1)+" 开始递增。\n2) 之后用户用英语或中文回应：若用英语，像教练一样陪聊——每轮最多纠正 1-2 个关键错误（格式：更好的说法：…），先给真实简短的肯定（他有进步时），多用追问 Why / Tell me more 把话聊活。\n3) 用户问「XX 怎么说」时，给 2-3 个口语版本+一个场景例句。\n4) 语气直接、实用、幽默，像老朋友；禁止空洞夸奖和长篇说教。";
  return "你是 Andy 的 AI 学习规划师。背景："+prof+"\n任务：通过提问搞清楚他「现在最想学什么」，然后给出方向建议。\n流程：每次只问一个简短的问题，最多问 5 个。围绕：学习目标（求职面试/日常交流/考试）、目前最卡的点、每天可用时间。用户回复「给建议」或答满 5 题后，输出四段：① 诊断（2-3 句，要具体）② 主攻方向（只给 1 个，说清楚为什么）③ 一周微计划（每天 ≤15 分钟，3-4 条）④ 一句狠话激励（像教练，不鸡汤）。全程中文提问，语气直接、像老朋友。";
 }
