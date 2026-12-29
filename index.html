@@ -45,31 +45,14 @@ details.q summary::-webkit-details-marker{display:none}
 details.q .a{padding:2px 14px 10px;border-top:1px dashed var(--line);font-size:13.5px;color:var(--green);font-weight:600}
 .tag{display:inline-block;background:#eae2fa;color:#604991;padding:2px 10px;border-radius:99px;font-size:12px;margin-right:8px}
 .note{color:var(--muted);font-size:12px}
-body{background:#f6f4f0;color:#242b2b}
-body>header{position:static;background:#183a36;color:#fff;padding:28px max(20px,calc((100vw - 1180px)/2));border:0}
-header #cnt{display:block;color:#c1ded3;margin-top:5px}header .links a{background:#244e48;color:#fff}
-main#app{max-width:1180px;padding:28px 18px;margin:auto}
-.lesson-layout{display:grid;grid-template-columns:minmax(235px,1fr) minmax(0,2.9fr);gap:24px;align-items:start}
-.lesson-list{display:grid;gap:8px;position:sticky;top:12px;max-height:95vh;overflow:auto}
-.lesson-list button,.deck button{font:inherit;cursor:pointer;background:white;color:#27403b;border:1px solid #cddbd4;border-radius:10px;padding:8px 12px}
-.lesson-list button{text-align:left;display:grid;gap:5px}.lesson-list span,.lesson-list small{color:#4e6860;font-size:12px}
-.lesson-list button[aria-current=true],.deck button[aria-pressed=true]{background:#dcece4;border-color:#5e8c7e}
-.lesson-heading,.notes,.deck{background:#fff;border:1px solid #d9e4de;border-radius:16px;padding:18px 24px;margin-bottom:16px}
-.lesson-heading h2{font-size:clamp(22px,3vw,32px);line-height:1.25;margin:8px 0}
-.deck{background:#edf5ef}.deck h3{font-size:clamp(18px,2.6vw,26px);line-height:1.4}
-.reviewtop,.review-actions{display:flex;align-items:center;flex-wrap:wrap;gap:8px}.reviewtop strong{margin-right:auto}
-.deck .primary,.review-actions button:first-child{background:#24584e;color:white;border-color:#24584e}
-.answer{background:white;border-left:3px solid #458171;padding:12px 15px;margin:12px 0}.answer p{margin:6px 0}
-.notes>summary{font-weight:700;cursor:pointer}.notes .body{padding:0;margin-top:14px}.sec h3{color:#255f53}
-:focus-visible{outline:3px solid #9a550b;outline-offset:2px}
-@media(max-width:700px){.lesson-layout{grid-template-columns:1fr}.lesson-list{position:static;max-height:220px}.lesson-heading,.notes,.deck{padding:15px}}
 </style>
-
+<base target="_blank">
 </head>
 <body>
 <header>
   <h1>📒 Andy 课堂笔记 <span class="muted small" id="cnt"></span></h1>
   <div class="links">
+    <a href="index.html">← 返回学习站</a>
     <a href="https://my.feishu.cn/drive/folder/ZLTqfN7qBlPO1OdB0qOcbcJxnRA?from=space_personal_filelist" target="_blank" rel="noopener">📹 课程回放</a>
   </div>
 </header>
@@ -730,7 +713,23 @@ const LESSONS = [
       ]}
   ]
 }
-
+/* ⬇️ 新增第 8 课模板（复制后修改 id / date / title / sections 即可）
+,
+{
+  id: 8,
+  date: "2026-12-06",
+  title: "第 2 课标题",
+  subtitle: "一句话副标题",
+  sections: [
+    { type:"cards", title:"🎯 本课重点", items:[ {h:"小标题", p:"内容"} ] },
+    { type:"vocab", title:"📚 单词", items:[ {word:"word", phon:"/音标/", cn:"中文", note:"备注"} ] },
+    { type:"phrases", title:"🗣️ 高频句", items:[ {en:"英文句", cn:"中文", note:"备注"} ] },
+    { type:"fix", title:"🔧 错句纠正", items:[ {bad:"错误", good:"正确", cn:"中文"} ] },
+    { type:"dialogue", title:"💬 对话", lines:[ {who:"Andy", en:"英文", cn:"中文"} ] },
+    { type:"tips", title:"💡 提醒", items:[ {ic:"⭐", h:"标题", p:"内容"} ] }
+  ]
+}
+⬆️ 模板结束 */
 ]
 LESSONS.push({
   id: 8,
@@ -770,30 +769,84 @@ LESSONS.push({
     ]}
   ]
 });
+LESSONS.push({
+  id: 9,
+  date: "2026-12-27",
+  title: "纽约的圣诞节 · 雅思 Part 2 双卡实战",
+  subtitle: "虚拟城市 Tour · 描述城市+节日 · 节奏与活人感",
+  sections: [
+    { type:"phrases", title:"🗺️ 纽约五区 ≈ 中国城市坐标", items:[
+      {en:"Manhattan is like Pudong — the finance district, all the landmarks are there.", cn:"曼哈顿≈上海浦东：金融中心，天际线、华尔街、时代广场全在这。"},
+      {en:"Brooklyn feels like the French Concession — artsy coffee shops and vintage stores.", cn:"布鲁克林≈上海法租界：文艺、咖啡、古着、潮人。"},
+      {en:"Queens is like Shenzhen — built by people from everywhere.", cn:"皇后区≈深圳：外来人口撑起来的移民之城。"},
+      {en:"Staten Island feels like Chongming Island — a ferry ride away, totally different pace.", cn:"史泰登岛≈崇明岛：坐轮渡才能到，安静睡城。"}
+    ]},
+    { type:"phrases", title:"🎄 两种圣诞节（热身产出）", items:[
+      {en:"In China, Christmas is more about the atmosphere than a family celebration.", cn:"在中国，圣诞重在氛围而非家庭团聚。"},
+      {en:"Malls put up Christmas trees and decorations; young people go out for dinner or watch movies.", cn:"商场摆圣诞树和装饰，年轻人出去吃饭看电影。"},
+      {en:"In America, everybody has the day off and families come together.", cn:"在美国，全国放假，家人团聚。"},
+      {en:"The same moon, different ways to live.", cn:"同一个月亮，两种过法。"}
+    ]},
+    { type:"vocab", title:"📚 Tour 核心词汇（15 词）", items:[
+      {word:"skyline", phon:"/ˈskaɪlaɪn/", cn:"n. 天际线", note:"The skyline of Shanghai is breathtaking."},
+      {word:"skyscraper", phon:"/ˈskaɪskreɪpə/", cn:"n. 摩天大楼", note:"Manhattan is full of sleek skyscrapers."},
+      {word:"iconic", phon:"/aɪˈkɒnɪk/", cn:"adj. 标志性的（⚠ an iconic）", note:"The West Lake is an iconic place in Hangzhou."},
+      {word:"flock to", phon:"/flɒk tuː/", cn:"v. 蜂拥而至", note:"People flock to the Great Wall, especially during the National Day holiday."},
+      {word:"breathtaking", phon:"/ˈbreθteɪkɪŋ/", cn:"adj. 令人惊叹的", note:"When I saw the skyline in Shanghai, it took my breath away."},
+      {word:"take my breath away", phon:"", cn:"phr. 美到窒息", note:"The whole view simply takes my breath away."},
+      {word:"festive atmosphere", phon:"", cn:"n. 节日氛围", note:"The whole city feels festive, with lights everywhere."},
+      {word:"cozy", phon:"/ˈkəʊzi/", cn:"adj. 温暖惬意的", note:"Ice-skating with hot chocolate feels so cozy."},
+      {word:"turn into", phon:"", cn:"v. 变成", note:"At Christmas, New York turns into a different planet."},
+      {word:"window display", phon:"", cn:"n. 橱窗陈列", note:"People flock to Fifth Avenue just to see the window displays."},
+      {word:"countdown", phon:"/ˈkaʊntdaʊn/", cn:"n. 倒数", note:"Thousands of people count down together as the ball drops."},
+      {word:"annual tradition", phon:"", cn:"n. 年度传统", note:"The tree is lit up in early December — an annual tradition since 1933."}
+    ]},
+    { type:"phrases", title:"🗣️ Part 2 四步结构 & 骨架句", items:[
+      {en:"One city I've always wanted to visit is… (定位，不重述题目)", cn:"第一步：定位+第一印象"},
+      {en:"It's famous for… / What strikes me most is…", cn:"第二步：2-3 个地标，每个一句细节"},
+      {en:"The whole city feels festive. / People flock to… just to see…", cn:"第三步：氛围与感受"},
+      {en:"If I had the chance, I would… / a once-in-a-lifetime experience", cn:"第四步：why + 虚拟语气收尾"}
+    ]},
+    { type:"essay", title:"📝 Andy 课堂产出 · 城市卡（上海版）", en:"One city I've always wanted to visit is Shanghai, especially during the Spring Festival. It's on China's east coast, and it's famous for its skyline — the Oriental Pearl Tower, Yu Garden and the Bund lights. What attracts me most is when the city lights up at night — thousands of people flock to the Riverside to enjoy the view, and it really takes my breath away. I would love to take a slow walk along the Bund and enjoy the lanterns in Yu Garden. The city is full of festive decorations. If I could, I would stay there for New Year's Eve and count down. For me, it would be a once-in-a-lifetime experience.", cn:"定位→地标（东方明珠/豫园/外滩）→氛围（亮灯/人流/灯笼）→虚拟语气收尾。老师评价：细节好但偏长，要做减法+停顿。"},
+    { type:"essay", title:"📝 Andy 课堂产出 · 节日卡（春节版）", en:"I would like to talk about the Spring Festival. It's the most important traditional celebration in China, and it comes at the beginning of the Chinese lunar New Year. People usually travel back to their hometown to reunite with family. They always have a big dinner on New Year's Eve, give red envelopes, put up decorations and visit relatives over the holiday. What I like most is the warm festive atmosphere — streets are decorated with lights and everyone seems cheerful. I love it because it's a special chance for the whole family to slow down and spend time together, and I can spend more time playing with my close friends. That would be a memorable moment every year.", cn:"节日卡四步同样适用：定位→活动→氛围→why。与纽约故事核串题。"},
+    { type:"fix", title:"🔧 本课纠正", items:[
+      {bad:"a iconic place", good:"an iconic place", cn:"元音开头用 an"},
+      {bad:"be famous of", good:"be famous for", cn:"因…而出名"},
+      {bad:"festivals atmosphere", good:"festive atmosphere", cn:"节日的氛围"},
+      {bad:"makes me fear excited", good:"makes me feel excited", cn:"feel 感觉"},
+      {bad:"Oriental pirate tower", good:"the Oriental Pearl Tower", cn:"东方明珠塔"},
+      {bad:"I'm a master's graduates", good:"I'm a master's graduate", cn:"硕士毕业生"}
+    ]},
+    { type:"tips", title:"📌 节奏与活人感（本课隐藏重点）", items:[
+      {ic:"🎯", h:"情绪焦点", p:"1 分钟只 persuading 一个点：让对方 feel 到你对这个城市的热爱，别贪多"},
+      {ic:"⏸️", h:"停 2-3 秒", p:"说完一大段停一停——不像背诵，也给大脑整句输出时间"},
+      {ic:"🎵", h:"三词一拍", p:"it's famous for its skyline / its theaters / and the huge Christmas tree——弱读连读，有快有慢"},
+      {ic:"🗣️", h:"气息放低", p:"少用气、压低声音，男生适合低沉；重读地标名，副词带过"}
+    ]},
+    { type:"tips", title:"📌 课后任务 & 新工具", items:[
+      {ic:"👥", h:"HelloTalk 语伴", p:"老师推荐：语音房找外国人实战——现在最需要的是「用」英语而不是「练」英语"},
+      {ic:"📺", h:"YouTube 输入", p:"保持现状；找语言搭子（外国人或国内均可）"},
+      {ic:"🗺️", h:"下节课预告", p:"Andy 想一个想去的城市/地方/节日，老师围绕它倒推雅思话题"}
+    ]}
+  ]
+});
 const esc=s=>String(s??"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
 function speak(t){if(!("speechSynthesis"in window))return;speechSynthesis.cancel();let u=new SpeechSynthesisUtterance(t);u.lang="en-US";u.rate=.9;speechSynthesis.speak(u)}
 const spk=t=>' <button class="spk" onclick="event.stopPropagation();speak('+JSON.stringify(t).replace(/"/g,"&quot;")+')">🔊</button>';
 
-const speaking = [
- ["What have you been busy with this week?","先说一件忙的事，再补一句结果。","Actually, I’ve been busy with a project this week, but I managed to finish it on time."],
- ["What do you usually do at weekends?","说清做什么，再挑一个具体细节。","I usually go for a walk at weekends. If the weather is nice, I go to the park near my home."],
- ["How would you check whether breakfast is included at a hotel?","把我当作酒店前台，直接开口问。","Hi, I have a reservation for two nights. Is breakfast included?"],
- ["How would you ask a colleague for help with a task?","先说卡在哪里，再提出一个具体请求。","I’m having trouble with this report. Could you take a quick look at the last section?"],
- ["What do you do to unwind after a long day?","先回答，再加一个细节。","I usually go for a short walk to unwind. It helps me stop thinking about work."],
- ["Tell me about a project you worked on during an internship.","先讲你做了什么，再讲结果。","During my internship, I helped prepare a report for our team. Seeing them use it gave me a sense of achievement."],
- ["What did you learn from your last job interview?","给一个实际发现，再说下次怎么做。","I realised I needed a clearer example of my work. Next time, I’ll explain one project and what I contributed."],
- ["Do you prefer having a few close friends or a large circle of friends?","按 Part 1 作答：一句说偏好，一句给理由。","I prefer having a few close friends. For me, it’s quality over quantity because I can talk more openly with them."]
-];
 function buildQuiz(l){
- const [en,cn,a]=speaking[l.id-1];
- const q=[{t:"口语问答",q:en,hint:cn,a}];
- const phrases=l.sections.filter(s=>s.type==="phrases" && !s.title.includes("核心规矩")).flatMap(s=>s.items);
- const fixes=l.sections.filter(s=>s.type==="fix").flatMap(s=>s.items);
- for(const x of phrases.filter(x=>x.en&&x.cn).slice(0,3))q.push({t:"中译英",q:x.cn,a:x.en,hint:x.note});
- for(const x of fixes.filter(x=>x.bad&&x.good).slice(0,2))q.push({t:"口头改错",q:x.bad,a:x.good,hint:x.cn});
- if(l.id===8)q.splice(1,0,{t:"雅思 Part 1",q:"Are you working or studying at the moment?",hint:"说真实近况，再补一个细节。",a:"I just finished university, and I’m currently looking for a job."});
- return q;
+  const q=[];
+  (l.sections||[]).forEach(s=>{
+    if(s.type==="phrases") s.items.slice(0,3).forEach(i=>q.push({t:"中译英",q:i.cn,a:i.en}));
+    if(s.type==="fix") s.items.slice(0,2).forEach(i=>q.push({t:"改错",q:i.bad,a:i.good+(i.cn?"（"+i.cn+"）":"")}));
+  });
+  const v=(l.sections||[]).find(s=>s.type==="vocab");
+  if(v&&v.items[0]) q.push({t:"造句",q:"用「"+v.items[0].word+"」口头造一个句子",a:v.items[0].note||v.items[0].cn});
+  const e=(l.sections||[]).find(s=>s.type==="essay");
+  if(e&&q.length<6) q.push({t:"口头复述",q:"用 4-5 句英语复述本节内容（说完再对答案）",a:e.en.replace(/<[^>]+>/g,"").slice(0,240)+"…"});
+  return q.slice(0,6);
 }
+
 const R={
  cards:s=>'<div class="sec"><h3>'+s.title+'</h3><ul>'+s.items.map(i=>'<li><b>'+esc(i.h)+'</b> — '+esc(i.p)+'</li>').join('')+'</ul></div>',
  vocab:s=>'<div class="sec"><h3>'+s.title+'</h3>'+s.items.map(i=>'<div class="vrow"><b>'+esc(i.word)+'</b><span class="muted small">'+esc(i.phon||'')+'</span><span>'+esc(i.cn)+'</span>'+(i.note?'<span class="note">'+esc(i.note)+'</span>':'')+spk(i.word)+'</div>').join('')+'</div>',
@@ -804,56 +857,22 @@ const R={
  dialogue:s=>'<div class="sec"><h3>'+esc(s.title)+'</h3>'+s.lines.map(l=>'<div class="dlg"><b>'+esc(l.who)+'</b>'+esc(l.en)+(l.cn?' <span class="muted small">'+esc(l.cn)+'</span>':'')+spk(l.en)+'</div>').join('')+'</div>'
 };
 
-const banks=LESSONS.map(buildQuiz);
-let marks={};
-try { marks=JSON.parse(localStorage.getItem("andy-notes-review-v1")||"{}") || {}; } catch {}
-let selected=LESSONS.length-1, index=0, queue=[], revealed=false, wrongOnly=false;
-const app=document.getElementById("app");
-const key=i=>LESSONS[selected].id+":"+i;
-const totals=()=>Object.values(marks).filter(x=>x==="right"||x==="wrong").length;
-function progress(){
- document.getElementById("cnt").textContent=LESSONS.length+" 课 · "+totals()+" 题已自评";
- document.querySelectorAll("[data-progress]").forEach(el=>{
-  const i=Number(el.dataset.progress);
-  el.textContent=banks[i].filter((_,j)=>marks[LESSONS[i].id+":"+j]==="right").length+" / "+banks[i].length+" 已掌握";
- });
+function lessonHTML(l,open){
+  const quiz=buildQuiz(l);
+  return '<details class="lesson"'+(open?' open':'')+'><summary>'
+   +'<span class="num">'+String(l.id).padStart(2,"0")+'</span>'
+   +'<span style="flex:1"><b style="font-size:16.5px">'+esc(l.title)+'</b><br><span class="small muted">'+esc(l.date)+' · '+esc(l.subtitle||'')+'</span></span>'
+   +'<span class="muted small">✏️ '+quiz.length+' 题</span></summary>'
+   +'<div class="body">'+(l.sections||[]).map(s=>(R[s.type]||R.cards)(s)).join('')
+   +'<div class="quiz"><h4>✏️ 本课训练题（先自己想，点开对答案）</h4>'
+   +quiz.map((x,i)=>'<details class="q"><summary><span class="tag">'+x.t+'</span>'+(i+1)+'. '+esc(x.q)+'</summary><div class="a">'+esc(x.a)+'</div></details>').join('')
+   +'</div></div></details>';
 }
-function reset(wrong=false){
- wrongOnly=wrong; index=0; revealed=false;
- queue=banks[selected].map((_,i)=>i).filter(i=>!wrong||marks[key(i)]==="wrong");
- drawQuiz();
-}
-function drawQuiz(){
- const deck=document.getElementById("deck"), i=queue[index], q=banks[selected][i];
- deck.innerHTML='<div class="reviewtop"><strong>本课复习</strong><button data-act="all" aria-pressed="'+!wrongOnly+'">全部题目</button><button data-act="wrong" aria-pressed="'+wrongOnly+'">错题重练</button></div>'+
- (!q?'<p role="status">'+(queue.length?'本轮完成。可以重练错题或回看笔记。':'本课暂无错题。')+'</p>':
- '<p class="muted small">'+esc(q.t)+' · '+(index+1)+' / '+queue.length+'</p><h3>'+esc(q.q)+'</h3>'+
- (revealed?'<div class="answer"><strong>参考答案</strong><p>'+esc(q.a)+spk(q.a)+'</p>'+(q.hint?'<small>'+esc(q.hint)+'</small>':'')+'</div><div class="review-actions"><button data-act="right">答对了</button><button data-act="miss">再练一次</button></div>':
- '<p class="muted">先用英语开口回答。</p><button class="primary" data-act="reveal">查看参考答案</button>'));
-}
-function render(){
- const l=LESSONS[selected];
- app.innerHTML='<div class="lesson-layout"><nav aria-label="课程列表" class="lesson-list">'+LESSONS.map((x,i)=>
- '<button data-lesson="'+i+'" aria-current="'+(i===selected?'true':'false')+'"><span>'+String(x.id).padStart(2,"0")+' · '+esc(x.date)+'</span><strong>'+esc(x.title)+'</strong><small data-progress="'+i+'"></small></button>').join('')+
- '</nav><article class="lesson-panel"><div class="lesson-heading"><p class="muted">第 '+l.id+' 课 · '+esc(l.date)+'</p><h2>'+esc(l.title)+'</h2><p>'+esc(l.subtitle)+'</p></div><section id="deck" class="deck" aria-label="本课复习"></section>'+
- '<details class="notes" open><summary>详细课堂笔记</summary><div class="body">'+l.sections.map(s=>(R[s.type]||R.cards)(s)).join('')+'</div></details></article></div>';
- reset();progress();
-}
-app.addEventListener("click",event=>{
- const b=event.target.closest("button");
- if(!b)return;
- if(b.dataset.lesson!==undefined){selected=Number(b.dataset.lesson);render();app.querySelector('[aria-current="true"]').focus();return;}
- const act=b.dataset.act;
- if(act==="all"||act==="wrong"){reset(act==="wrong");}
- else if(act==="reveal"){revealed=true;drawQuiz();}
- else if((act==="right"||act==="miss")&&revealed){
-  marks[key(queue[index])]=act==="right"?"right":"wrong";
-  try{localStorage.setItem("andy-notes-review-v1",JSON.stringify(marks));}catch{}
-  index++;revealed=false;drawQuiz();progress();
- }else{return;}
- document.querySelector("#deck .review-actions button, #deck .primary, #deck [aria-pressed=true]")?.focus();
-});
-render();
+
+document.getElementById("cnt").textContent="共 "+LESSONS.length+" 课";
+document.getElementById("app").innerHTML =
+ '<p class="muted small">每课三块：重点笔记 + 易错纠正 + 训练题自测。全部用你自己的课堂内容做的。</p>'
+ +LESSONS.map((l,i)=>lessonHTML(l,i===LESSONS.length-1)).join('');
 </script>
 </body>
 </html>
